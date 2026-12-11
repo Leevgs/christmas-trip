@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Highlands Christmas Road Trip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel, practical and calm
+   IDEA a UK primary-route road sign: deep green field, white lettering, yellow route panels
+   PICTURE the route itself as a line of stops on the sign, drive time and miles on yellow panels between them
+   COLOUR sign green field, white page, yellow panels, one red for things to fix
+   TYPE Overpass (road-sign lettering) + Source Sans 3
+   LAYOUT green band with title and route across the full width; the night strip; day by day with a sticky sketch map of the route beside it; bookings; phone stacks everything */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1411);--ink:light-dark(#121815,#e9efeb);--mut:light-dark(#4a5750,#a4b2aa);--rule:light-dark(#d6dfda,#27332d);--panel:light-dark(#f1f5f2,#151e19);--sign:light-dark(#00613a,#0b4b2f);--sign2:light-dark(#0e7c4c,#12623f);--yel:#ffd100;--flag:light-dark(#b42318,#ff8b7b);--flagbg:light-dark(#fdecea,#341511);--sea:light-dark(#d6e6ef,#0b1a22);--land:light-dark(#fbfcf8,#1c2621);--land2:light-dark(#edf1ec,#141c18);--coast:light-dark(#a3b8c3,#34454e);--route:light-dark(#00703c,#4cc98b);--case:light-dark(#ffffff,#0e1411)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.ov{font-family:Overpass,"Source Sans 3",system-ui,sans-serif}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 18px;text-wrap:balance}
+h3{font-weight:800;font-size:19px;line-height:1.2;margin:0}
+p{margin:0 0 10px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sign{background:var(--sign);color:#fff}
+.sub{font-size:19px;margin-top:10px;color:#e2efe8}
+.sub b{color:#fff}
+.route{list-style:none;margin:40px 0 4px;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.stop{position:relative;padding:40px 14px 0 0}
+.stop::before{content:"";position:absolute;top:13px;left:0;right:0;height:5px;background:#fff;border-radius:3px}
+.stop:last-child::before{display:none}
+.dot{position:absolute;top:4px;left:0;width:23px;height:23px;border-radius:50%;background:var(--sign);border:5px solid #fff}
+.stop h3{font-size:21px;color:#fff}
+.stop .h{color:#d4e8dc;font-size:15px;line-height:1.3;margin-top:2px}
+.stop .d{font-family:Overpass,sans-serif;font-weight:600;font-size:15px;margin-top:6px;white-space:nowrap}
+.leg{position:absolute;top:-2px;left:58%;transform:translateX(-50%);background:var(--yel);color:#111;font:800 13px/1.15 Overpass,sans-serif;padding:4px 8px;border-radius:5px;text-align:center;white-space:nowrap;box-shadow:0 0 0 3px var(--sign)}
+.ends{margin-top:22px;font-size:15px;color:#d4e8dc}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.nights{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+.blk{border-radius:7px;padding:10px 10px 9px;color:#fff;background:var(--sign)}
+.blk:nth-child(even){background:var(--sign2)}
+.blk b{display:block;font:800 15px/1.2 Overpass,sans-serif;overflow-wrap:anywhere}
+.blk span{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);font-size:14px;color:#e2efe8;margin-top:4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:18px 24px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px 0}
+.fig b{display:block;font:800 clamp(24px,3vw,32px)/1.1 Overpass,sans-serif;white-space:nowrap}
+.fig span{color:var(--mut);font-size:15px}
+.note{color:var(--mut);font-size:15px;max-width:72ch}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.todo li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:6px 14px;align-items:start;padding:16px 0;border-top:1px solid var(--rule)}
+.todo input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--sign)}
+.todo label{cursor:pointer}
+.todo strong{font-family:Overpass,sans-serif;font-weight:800;font-size:18px;display:block;line-height:1.25;margin-bottom:3px}
+.todo p{margin:0;color:var(--mut)}
+.when{font:700 14px/1.2 Overpass,sans-serif;padding:5px 9px;border-radius:5px;background:var(--panel);white-space:nowrap}
+.when.hot{background:var(--flagbg);color:var(--flag)}
+.todo li.done strong,.todo li.done p{text-decoration:line-through;opacity:.55}
+.donelist li{grid-template-columns:30px minmax(0,1fr)}
+.donelist li>span{width:22px;height:22px;border-radius:50%;background:var(--sign);margin-top:3px;position:relative}
+.donelist li>span::before{content:"";position:absolute;left:7px;top:4px;width:6px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.days{border-bottom:1px solid var(--rule)}
+.day{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:8px 28px;padding:24px 0;border-top:1px solid var(--rule)}
+.dt{font-family:Overpass,sans-serif;line-height:1}
+.dt b{display:block;font-weight:800;font-size:46px;letter-spacing:-.02em}
+.dt span{font-weight:600;font-size:16px;color:var(--mut)}
+.day h3{font-size:22px;margin-bottom:8px}
+.drive{display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--sign);color:#fff;border-radius:6px;padding:6px 12px;font:600 15px/1.3 Overpass,sans-serif;margin-bottom:10px}
+.drive i{font-style:normal;background:var(--yel);color:#111;font-weight:800;padding:1px 6px;border-radius:3px}
+.day ul{margin:0;padding-left:20px}
+.day li{margin:3px 0}
+.sleep{margin-top:8px;font-weight:700}
+.keys{margin:6px 0 0;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);font-size:16px}
+.keys .kc{display:inline-block;font:700 14px/1.2 Overpass,sans-serif;padding:3px 8px;border-radius:4px;background:var(--panel);white-space:nowrap}
+.keys .kc.got{background:var(--yel);color:#111}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font:800 14px/1.2 Overpass,sans-serif;text-align:left;padding:10px 12px 10px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td b{font-family:Overpass,sans-serif}
+.nw{white-space:nowrap}
+.num{text-align:right;white-space:nowrap}
+.flag{color:var(--flag);font-weight:700}
+.msgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.msg{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg .w{font-size:15px;color:var(--mut)}
+.msg p.t{white-space:pre-wrap;margin:0;font-size:16px;flex:1}
+button{font:700 15px Overpass,sans-serif;min-height:44px;padding:0 18px;border-radius:7px;border:2px solid var(--sign);background:var(--bg);color:var(--ink);cursor:pointer;align-self:flex-start}
+button:hover{background:var(--sign);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols ul{margin:0;padding-left:20px}
+.cols li{margin:4px 0}
+.cols h3{margin-bottom:8px}
+footer{font-size:14px;color:#d4e8dc}
+.dbd{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px 48px;align-items:start}
+.dbd .days{grid-column:1;grid-row:1}
+.mapbox{grid-column:2;grid-row:1;position:sticky;top:16px}
+.mapbox h3{margin-bottom:10px}
+.mapbox .note{margin:10px 0 0;font-size:14px}
+#map{display:block;width:auto;max-width:100%;height:min(725px,calc(100vh - 260px));margin:0 auto;border-radius:8px}
+#map .rc{fill:none;stroke:var(--case);stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
+#map .rl{fill:none;stroke:var(--route);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+#map .mk circle{fill:var(--sign);stroke:#fff;stroke-width:3}
+#map .mk text{fill:#fff;font:800 14px Overpass,sans-serif;text-anchor:middle}
+#map .mk.h circle{fill:var(--yel)}
+#map .mk.h path{fill:#111}
+#map .mk.s circle{fill:#fff;stroke:var(--sign);stroke-width:3}
+#map .rd{fill:none;stroke:var(--route);stroke-width:2.5;stroke-dasharray:5 4;stroke-linecap:round;stroke-linejoin:round}
+#map .sea{fill:var(--mut);font:italic 600 15px "Source Sans 3",sans-serif;text-anchor:middle}
+#map .sw{fill:var(--sea)}
+#map .ld{fill:var(--land);stroke:var(--coast);stroke-width:1;stroke-linejoin:round}
+#map .ir{fill:var(--land2);stroke:var(--coast);stroke-width:1;stroke-linejoin:round}
+.key{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:15px;line-height:1.3}
+.key li{display:flex;align-items:center;gap:8px}
+.key li.wide{grid-column:1/-1}
+.key span{color:var(--mut);margin-left:auto;white-space:nowrap}
+.km{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sign);color:#fff;font:800 13px/1 Overpass,sans-serif;border:2px solid #fff;box-shadow:0 0 0 1px var(--rule)}
+.km.h{background:var(--yel)}
+.km svg{width:14px;height:14px;fill:#111}
+.km.s{width:14px;height:14px;margin:0 5px;background:#fff;border:3px solid var(--sign);box-shadow:none}
+.km.d{width:24px;height:0;border:0;border-top:3px dashed var(--route);border-radius:0;background:none;box-shadow:none}
+.dr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}
+.dr .drive{margin:0}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:7px;border:2px solid var(--sign);background:var(--bg);color:var(--ink);font:700 15px/1.2 Overpass,sans-serif;text-decoration:none}
+.go:hover{background:var(--sign);color:#fff}
+.go:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:1200px){
+.route{grid-template-columns:minmax(0,1fr);margin-top:28px}
+.stop{padding:0 0 26px 40px}
+.stop::before{top:6px;bottom:-6px;left:9px;right:auto;width:5px;height:auto}
+.dot{top:2px}
+.leg{position:static;transform:none;display:inline-block;margin-top:10px;box-shadow:none}
+.leg br{display:none}
+}
+@media(max-width:1000px){
+.dbd{grid-template-columns:minmax(0,1fr)}
+.dbd .days,.mapbox{grid-column:1;grid-row:auto}
+.mapbox{position:static;max-width:460px;margin-bottom:8px}
+#map{width:100%;height:auto}
+}
+@media(max-width:700px){
+.nights{grid-template-columns:minmax(0,1fr)}
+.blk{grid-column:auto!important;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.blk span{display:block;margin:0;text-align:right}
+.day{grid-template-columns:minmax(0,1fr);gap:6px}
+.dt b{display:inline;font-size:30px;margin-right:6px}
+.todo li{grid-template-columns:30px minmax(0,1fr)}
+.when{grid-column:2;justify-self:start}
+}
+@media(max-width:600px){
+table{font-size:14px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+.stack td{display:block;border:0;padding:3px 0 3px 7.5em;text-align:left;white-space:normal}
+.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mut);font-size:13px}
+}
+/* Phone and in-car use */
+html{scroll-padding-top:76px}
+.daynav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);background:var(--sign);border-top:1px solid rgba(255,255,255,.22);box-shadow:0 2px 8px rgba(0,0,0,.18);scrollbar-width:none}
+.daynav::-webkit-scrollbar{display:none}
+.daynav a{flex:none;display:grid;place-items:center;align-content:center;min-width:50px;min-height:46px;padding:4px 10px;border-radius:7px;background:rgba(255,255,255,.13);color:#fff;text-decoration:none;font:800 18px/1 Overpass,sans-serif}
+.daynav a small{font:600 12px/1.15 Overpass,sans-serif;color:#d4e8dc}
+.daynav a.on{background:var(--yel);color:#111}
+.daynav a.on small{color:#111}
+.daynav a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.day.today .dt::after{content:"Today";display:inline-block;margin-top:8px;background:var(--yel);color:#111;font:800 13px/1 Overpass,sans-serif;padding:5px 8px;border-radius:4px}
+.mapbox>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.mapbox>summary::-webkit-details-marker{display:none}
+.mapbox summary h3{margin:0}
+.mapbox .tog{display:none}
+@media(max-width:1000px){
+.mapbox>summary{cursor:pointer;min-height:50px;padding:0 14px;border:2px solid var(--sign);border-radius:8px;margin-bottom:0;background:var(--bg)}
+.mapbox[open]>summary{margin-bottom:12px}
+.mapbox .tog{display:inline;font:700 15px Overpass,sans-serif;color:var(--mut)}
+.mapbox .tog::after{content:"Show map"}
+.mapbox[open] .tog::after{content:"Hide map"}
+}
+@media(max-width:700px){
+.route{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:24px calc(-1 * max(5vw,16px)) 0;padding:8px max(5vw,16px) 6px;scrollbar-width:none}
+.route::-webkit-scrollbar{display:none}
+.stop{flex:0 0 152px;padding:40px 14px 0 0;scroll-snap-align:start}
+.stop::before{top:13px;bottom:auto;left:0;right:0;width:auto;height:5px}
+.dot{top:4px}
+.leg{position:absolute;top:-2px;left:58%;transform:translateX(-50%);display:block;margin:0;box-shadow:0 0 0 3px var(--sign)}
+.leg br{display:inline}
+.dr{flex-direction:column;align-items:stretch}
+.dr .drive{align-self:flex-start}
+.go{width:100%;min-height:52px;font-size:17px;background:var(--sign);color:#fff;border-color:var(--sign)}
+.blk span i+i::before{content:", "}
+}
+/*gems*/
+:root{--brown:light-dark(#6b3f22,#8a5530)}
+.gems{margin:16px 0 8px;border:2px solid var(--brown);border-radius:8px;overflow:hidden;background:var(--bg)}
+.gems h4{margin:0;background:var(--brown);color:#fff;font:800 17px/1.2 Overpass,sans-serif;padding:9px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.gems h4 span{font:600 13px/1.2 Overpass,sans-serif;color:#f0dccb}
+.gems ol{list-style:none;margin:0;padding:0}
+.gem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:12px;border-top:1px solid var(--rule)}
+.gems ol .gem:first-child{border-top:0}
+.gem b{font:800 17px/1.25 Overpass,sans-serif}
+.gem.star b::after{content:" ★";color:#d09a00}
+.gem .gt{display:block;color:var(--mut);font:600 14px/1.3 Overpass,sans-serif;margin-top:2px}
+.gem p{margin:6px 0 0;font-size:16px}
+.gem p.gn{color:var(--mut);font-size:15px}
+.gems .gi{margin:0;padding:10px 12px;font-size:15px;color:var(--mut);border-top:1px solid var(--rule)}
+.gems h4+.gi{border-top:0;background:var(--panel);color:var(--ink)}
+.gg{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:7px;border:2px solid var(--brown);color:var(--ink);font:700 15px/1.2 Overpass,sans-serif;text-decoration:none;white-space:nowrap}
+.gg:hover{background:var(--brown);color:#fff}
+.gg:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#map .gm{fill:var(--brown);stroke:#fff;stroke-width:1.5}
+.km.g{width:12px;height:12px;margin:0 6px;background:var(--brown);border:2px solid #fff}
+@media(max-width:700px){
+.gem{grid-template-columns:minmax(0,1fr)}
+.gg{width:100%;min-height:50px;font-size:16px;background:var(--brown);color:#fff}
+}
+/*/gems*/
+</style>
+</head>
+<body>
+
+<header class="band sign">
+<div class="wrap">
+<h1>Highlands Christmas road trip</h1>
+<p class="sub"><b>Sat 19 to Mon 28 December</b> · 9 nights, 6 stays · the scenic way, including most of the NC500 · about 1,750 miles and 38½ hours of driving, from home and back</p>
+<ol class="route">
+<li class="stop"><span class="dot"></span><span class="leg">289 mi<br>5h 03m</span><h3>Home</h3><div class="h">Croydon</div><div class="d">Leave Sat 19</div></li>
+<li class="stop"><span class="dot"></span><span class="leg">246 mi<br>5h 29m</span><h3>Durham</h3><div class="h">Fairy House</div><div class="d">19–20 Dec · 1 night</div></li>
+<li class="stop"><span class="dot"></span><span class="leg">147 mi<br>3h 39m</span><h3>Kingussie</h3><div class="h">50 The High Street</div><div class="d">20–21 Dec · 1 night</div></li>
+<li class="stop"><span class="dot"></span><span class="leg">146 mi<br>3h 45m</span><h3>Kinlochewe</h3><div class="h">Incheril Lodge</div><div class="d">21–23 Dec · 2 nights</div></li>
+<li class="stop"><span class="dot"></span><span class="leg">256 mi<br>6h 26m</span><h3>Overscaig</h3><div class="h">Overscaig House, Loch Shin</div><div class="d">23–26 Dec · 3 nights</div></li>
+<li class="stop"><span class="dot"></span><span class="leg">272 mi<br>6h 32m</span><h3>Inverness</h3><div class="h">Modern 4-Bed, Culloden</div><div class="d">26–27 Dec · 1 night</div></li>
+<li class="stop"><span class="dot"></span><span class="leg">392 mi<br>7h 39m</span><h3>Hethersgill</h3><div class="h">The Cottage, near Carlisle</div><div class="d">27–28 Dec · 1 night</div></li>
+<li class="stop"><span class="dot"></span><h3>Home</h3><div class="h">Croydon, via Middlesbrough</div><div class="d">Back Mon 28</div></li>
+</ol>
+</div>
+</header>
+<nav class="daynav" id="daynav" aria-label="Jump to a day"></nav>
+
+<section class="band">
+<div class="wrap verdict">
+<h2>Where you're sleeping each night</h2>
+<div class="nights" aria-label="Nights booked">
+<div class="blk" style="grid-column:span 1"><b>Durham</b><span><i>Sat 19</i></span></div>
+<div class="blk" style="grid-column:span 1"><b>Kingussie</b><span><i>Sun 20</i></span></div>
+<div class="blk" style="grid-column:span 2"><b>Kinlochewe</b><span><i>Mon 21</i><i>Tue 22</i></span></div>
+<div class="blk" style="grid-column:span 3"><b>Overscaig</b><span><i>Wed 23</i><i>Thu 24</i><i>Fri 25</i></span></div>
+<div class="blk" style="grid-column:span 1"><b>Inverness</b><span><i>Sat 26</i></span></div>
+<div class="blk" style="grid-column:span 1"><b>Hethersgill</b><span><i>Sun 27</i></span></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+<div class="wrap">
+<h2>Day by day</h2>
+<p class="note">The routes follow the scenic roads, including most of the North Coast 500, not the fastest ones. Every stay has a 10am check-out and a 4pm check-in (Durham and Kingussie are 3pm, Overscaig is 6pm), and you can leave before 10. Up north it gets light about 9am and dark around 3:30pm, so set off early and do the single-track stretches in daylight. Drive times are from Google Maps, without stops. Allow more if it snows, and check Traffic Scotland for closures.</p>
+<div class="dbd">
+<details class="mapbox" id="routemap" open>
+<summary><h3>The route</h3><span class="tog" aria-hidden="true"></span></summary>
+<svg id="map" viewBox="0 0 385 775" role="img" aria-label="Sketch map of the scenic route: from home in Croydon up the A1 to Durham, over Carter Bar and up the A9 to Kingussie, through Glen Shiel to Kinlochewe, round the NC500 west coast to Overscaig on Loch Shin, then along the north coast and down the east coast to Inverness, by Loch Ness, Glencoe and Loch Lomond to Hethersgill near Carlisle, then Michael's in Middlesbrough and home over the North York Moors."></svg>
+<ol class="key">
+<li class="wide"><b class="km h"><svg viewBox="-7 -6 14 13" aria-hidden="true"><path d="M-6 1L0-5L6 1H4V6H-4V1Z"/></svg></b>Home, Croydon<span>leave Sat 19, back Mon 28</span></li>
+<li><b class="km">1</b>Durham<span>Sat 19</span></li>
+<li><b class="km">2</b>Kingussie<span>Sun 20</span></li>
+<li><b class="km">3</b>Kinlochewe<span>Mon 21</span></li>
+<li><b class="km">4</b>Overscaig<span>Wed 23</span></li>
+<li><b class="km">5</b>Inverness<span>Sat 26</span></li>
+<li><b class="km">6</b>Hethersgill<span>Sun 27</span></li>
+<li class="wide"><b class="km s"></b>Middlesbrough, quick stop<span>Mon 28</span></li>
+<li class="wide"><b class="km d"></b>Applecross day trip<span>Tue 22</span></li>
+<!--gems--><li class="wide"><b class="km g"></b>Worth a stop<span>see each day</span></li><!--/gems-->
+</ol>
+<p class="note">A sketch map of the scenic route. Each driving day has its own Directions button, set up to follow it from wherever you are.</p>
+</details>
+<div class="days">
+<article class="day"><div class="dt"><b>19</b><span>Sat Dec</span></div><div>
+<div class="dr"><div class="drive"><i>A1(M)</i><i>A1</i> 289 miles · about 5 hours</div><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=16+Mitford+Close%2C+High+Shincliffe%2C+Durham+DH1+2QE">Directions in Google Maps</a></div>
+<h3>Home to Durham</h3>
+<ul><li>Straight up the A1(M) and A1. Leave by 9:30am to reach Durham for the 3pm check-in, with time for a stop on the way.</li>
+<li>Check in from 3pm at Fairy House, High Shincliffe, a few minutes from Durham city. It has a lockbox, and the code and Wi-Fi appear in the Airbnb app from Thursday 17th.</li>
+<li>Google's route includes a toll crossing near home. Pay it online the same day so you don't get a fine.</li>
+<li>Evening: Durham Cathedral and the old town, then dinner in the city. Fill up with fuel tonight.</li></ul>
+<!--gems--><div class="gems"><h4>Worth a stop<span>3 picks</span></h4><p class="gi">You have time for lunch and one short stop. Pick Stamford or Newark for lunch.</p><ol>
+<li class="gem"><div><b>Daniel Lambert's grave, Stamford</b><span class="gt">+5 min · 15 min on foot · lunch option</span><p>Lambert weighed nearly 53 stone and is often called England's heaviest man. When he died at a Stamford inn in 1809, a wall had to come down to get his coffin out, and 20 men hauled it on wheels down a ramp into the grave. The gravestone lists his measurements, and the George Hotel nearby has his portrait.</p><p class="gn">Park at Cattlemarket car park (pay), 400m from St Martin's Church. Book the George if you want lunch there; it will be busy.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=16+Mitford+Close%2C+High+Shincliffe%2C+Durham+DH1+2QE&amp;waypoints=52.64882%2C-0.48157">Route via here</a></li>
+<li class="gem"><div><b>Queen's Sconce, Newark</b><span class="gt">+11 min · 20 min on foot · lunch option</span><p>A star-shaped earth fort with bastions and a moat-like ditch, built about 1646 to guard the King's garrison during Newark's three Civil War sieges. It's still there, with a cannon sculpture, in an ordinary town park.</p><p class="gn">Free car park at Sconce and Devon Park. Grassy, so expect mud.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=16+Mitford+Close%2C+High+Shincliffe%2C+Durham+DH1+2QE&amp;waypoints=53.07035%2C-0.81673">Route via here</a></li>
+<li class="gem star"><div><b>The Devil's Arrows, Boroughbridge</b><span class="gt">+6 min · 10–15 min</span><p>Three standing stones nearly 7m tall, taller than any at Stonehenge, in a field by the A1. Legend says the Devil threw them at the next village and missed, and that walking round them 12 times anticlockwise will summon him.</p><p class="gn">Small parking bay on Roecliffe Lane. Two stones are at the edge of a farm field, so keep to the edge; it will be muddy.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=16+Mitford+Close%2C+High+Shincliffe%2C+Durham+DH1+2QE&amp;waypoints=54.09287%2C-1.40255">Route via here</a></li>
+</ol><p class="gi">From the car: south of Grantham at Great Ponton, the church's weathervane is a violin. The legend is that a village fiddler made his fortune in America and paid for it.</p></div><!--/gems-->
+<p class="sleep">Sleep: Fairy House, Durham</p>
+<p class="keys"><b>Keys:</b> the check-in details are on your booking in the Airbnb app.</p></div></article>
+
+<article class="day"><div class="dt"><b>20</b><span>Sun Dec</span></div><div>
+<div class="dr"><div class="drive"><i>A696</i><i>A68</i><i>A9</i> 246 miles · about 5½ hours</div><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=50+High+St%2C+Kingussie+PH21+1HZ&amp;waypoints=Jedburgh">Directions in Google Maps</a></div>
+<h3>Durham to Kingussie, into Scotland at Carter Bar</h3>
+<ul><li>Leave by 9:30am. You can go before the 10am check-out.</li>
+<li>Through Northumberland to Carter Bar, where the A68 crosses into Scotland high on the Cheviot Hills, with views across the Borders. Then Jedburgh, Edinburgh, the Queensferry Crossing, and up the A9 through Perth and Pitlochry.</li>
+<li>Carter Bar can close in snow. If it does, take the A1 up the coast instead.</li>
+<li>Good place for lunch: House of Bruar on the A9, about an hour before Kingussie, with a food hall and restaurant.</li>
+<li>Check Traffic Scotland before you go over Drumochter Pass. You'll cross it around dusk.</li>
+<li>The house has a wood stove and a wood-fired BBQ. A starter amount of wood is provided, and you can buy more logs at the Co-op in Kingussie.</li>
+<li>One of the top-floor bedrooms looks out on Ruthven Barracks, and the back of the house faces the Cairngorms.</li></ul>
+<!--gems--><div class="gems"><h4>Worth a stop<span>5 picks</span></h4><p class="gi">The drive alone is about 5½ hours, so there's only about an hour spare for stops, lunch included. The Northumberland ones come first, while it's light.</p><ol>
+<li class="gem star"><div><b>Winter's Gibbet and Elsdon church</b><span class="gt">+15–20 min on the moor road (Elsdon alone +8 min) · 25 min stopped</span><p>In 1792 William Winter was hanged for murder and his body left hanging in chains up on this moor. A replica gibbet with a carved head stands there now; people once took splinters of the real one to cure toothache. Down the hill in Elsdon, the church had three horse skulls sealed in its bell turret, found in 1877, and nobody knows why.</p><p class="gn">At Kirkharle turn north onto the B6342, cross the moor past the gibbet to Elsdon, then take the B6341 back to the A696 at Otterburn. The gibbet lay-by takes 3 or 4 cars and the moor road can be icy. The church is normally open 9am to 4pm.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=50+High+St%2C+Kingussie+PH21+1HZ&amp;waypoints=55.21145%2C-2.06004%7C55.2339%2C-2.1022%7CJedburgh">Route via here</a></li>
+<li class="gem"><div><b>Rochester's Roman porch</b><span class="gt">on the A68 · 5 min, from the road</span><p>The porch of the old school was built in 1852 from the stones of the Roman fort up the lane, and the round stones on its gables are Roman ballista balls, fired from giant catapults.</p><p class="gn">It's a private house, so look from the road.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=50+High+St%2C+Kingussie+PH21+1HZ&amp;waypoints=55.2749%2C-2.2635%7CJedburgh">Route via here</a></li>
+<li class="gem"><div><b>Soutra Aisle</b><span class="gt">+3 min, a mile off the A68 · 10 min</span><p>A lonely stone vault on a 1,200ft ridge beside the old Roman road. It's all that's left of a medieval hospital, where archaeologists found traces of hemlock, henbane and opium, mixed as an anaesthetic for amputations.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=50+High+St%2C+Kingussie+PH21+1HZ&amp;waypoints=55.81586%2C-2.87522">Route via here</a></li>
+<li class="gem"><div><b>Huntingtower Castle, Perth</b><span class="gt">+4 min, just off the A9 · 30–40 min inside, or 5 min outside</span><p>Two towers a few feet apart. The earl's daughter, about to be caught in her lover's room, leapt the 9ft gap between the roofs and was found innocently in her own bed. The couple eloped the next day. You can still see the 'Maiden's Leap'.</p><p class="gn">Open on Sundays 10am–3pm (closed 12:30–1, last entry 2:30). £7.50 online, £8.50 on the door.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=50+High+St%2C+Kingussie+PH21+1HZ&amp;waypoints=56.4092%2C-3.4893">Route via here</a></li>
+<li class="gem"><div><b>Falls of Bruar</b><span class="gt">no detour, from your lunch stop · 15 min uphill to the first bridge</span><p>When Robert Burns came here in 1787 he complained there were no trees, and wrote a poem in the river's voice begging the Duke of Atholl to plant some. The Duke did, after Burns died.</p><p class="gn">The path starts from the House of Bruar car park.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=50+High+St%2C+Kingussie+PH21+1HZ&amp;waypoints=House+of+Bruar%2C+Pitlochry+PH18+5TW">Route via here</a></li>
+</ol><p class="gi">From the car: about 2 miles before Jedburgh, on your left between the road and the river, is the Capon Tree, a 1,000-year-old oak held up with props.</p></div><!--/gems-->
+<p class="sleep">Sleep: 50 The High Street, Kingussie</p>
+<p class="keys"><b>Keys:</b> the check-in details are on your booking in the Airbnb app.</p></div></article>
+
+<article class="day"><div class="dt"><b>21</b><span>Mon Dec</span></div><div>
+<div class="dr"><div class="drive"><i>A86</i><i>A87</i><i>A890</i> 147 miles · about 3¾ hours</div><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Incheril+Lodge%2C+Kinlochewe+IV22+2PA&amp;waypoints=Eilean+Donan+Castle%7CLochcarron">Directions in Google Maps</a></div>
+<h3>Kingussie to Kinlochewe, through Glen Shiel (shortest day of the year)</h3>
+<ul><li>Leave about 9:30am, once it's light. It gets dark around 3:30pm, and check-in is from 4pm, so there's time for stops.</li>
+<li>West along Loch Laggan to Spean Bridge, where the Commando Memorial looks out to Ben Nevis. Then the A87 through Glen Shiel, one of the most dramatic glens in Scotland.</li>
+<li>Eilean Donan Castle at Dornie. The castle may be shut for winter, but the view from the car park is the best bit.</li>
+<li>Kyle of Lochalsh, 10 minutes past the castle, has a Co-op and fuel. Do a food shop and fill up there, because Kinlochewe is remote, with few shops or fuel stations and patchy phone signal.</li>
+<li>Then north to Lochcarron, where you join the NC500, and up Glen Carron to Kinlochewe.</li>
+<li>The house is Incheril Lodge, just before the village. Coming from Achnasheen, turn right at the sign for Incheril, cross the bridge and keep going almost to the 20mph signs, then take the right fork down a narrow lane. The house is about 200 yards along. Save the address offline, as phone signal is patchy.</li></ul>
+<!--gems--><div class="gems"><h4>Worth a stop<span>6 picks</span></h4><p class="gi">Shortest day of the year: allow about an hour for these on top of the plan. The two starred ones matter most. Strome Castle only fits if you're early.</p><ol>
+<li class="gem"><div><b>Cille Choirill church</b><span class="gt">+6 min, up a steep lane off the A86 · 15 min</span><p>A 15th-century church above Roybridge, said to have been built by a raiding Cameron chief as penance, after the Devil, in the shape of a cat, told him to. The bard Iain Lom is buried here; he's the man behind the Well of the Seven Heads.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Incheril+Lodge%2C+Kinlochewe+IV22+2PA&amp;waypoints=56.8912%2C-4.7808%7CEilean+Donan+Castle%7CLochcarron">Route via here</a></li>
+<li class="gem star"><div><b>Parallel Roads of Glen Roy</b><span class="gt">+20 min there and back from Roybridge · 15 min</span><p>Three perfectly level lines run along both sides of the glen. Locals said the giant Fingal built them as hunting roads. Darwin decided they were old beaches, and later called his theory 'one long gigantic blunder'. They're the shorelines of a loch held back by glacier ice.</p><p class="gn">Narrow single-track road from Roybridge. Information boards at the viewpoint.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Incheril+Lodge%2C+Kinlochewe+IV22+2PA&amp;waypoints=56.9278%2C-4.7983%7CEilean+Donan+Castle%7CLochcarron">Route via here</a></li>
+<li class="gem star"><div><b>Well of the Seven Heads, Loch Oich</b><span class="gt">on the A82, just before you turn onto the A87 · 10 min</span><p>In 1663 two young Keppoch heirs were murdered. Iain Lom hunted down the seven killers, and their heads were washed in this spring before being presented to the chief at Invergarry Castle. The monument shows a hand with a dagger over seven carved heads, and steps and a short dark tunnel lead down to the spring.</p><p class="gn">Take a torch for the tunnel. The A82 is busy, so cross with care.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Incheril+Lodge%2C+Kinlochewe+IV22+2PA&amp;waypoints=57.0525%2C-4.7957%7CEilean+Donan+Castle%7CLochcarron">Route via here</a></li>
+<li class="gem"><div><b>Glengarry Viewpoint</b><span class="gt">on the A87 · 5 min</span><p>From this lay-by, Loch Garry looks like a map of Scotland.</p><p class="gn">Pull in on your side; don't U-turn on the A87.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Incheril+Lodge%2C+Kinlochewe+IV22+2PA&amp;waypoints=57.0819%2C-4.953%7CEilean+Donan+Castle%7CLochcarron">Route via here</a></li>
+<li class="gem"><div><b>Clachan Duich</b><span class="gt">beside the A87, before Eilean Donan · 15 min</span><p>The ruined church at the head of Loch Duich, where the MacRae chiefs were buried. On the knoll above, the clan's 1922 war memorial is a granite soldier with his head bowed.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Incheril+Lodge%2C+Kinlochewe+IV22+2PA&amp;waypoints=57.2334%2C-5.4056%7CEilean+Donan+Castle%7CLochcarron">Route via here</a></li>
+<li class="gem"><div><b>Strome Castle (only if early)</b><span class="gt">+20 min there and back from Lochcarron · 20 min, rough path</span><p>In 1602 the castle was holding out against a siege when the women of the garrison, fetching water in poor light, poured it into the gunpowder barrel. A prisoner heard the row, escaped and told the attackers, and the castle was blown up.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Incheril+Lodge%2C+Kinlochewe+IV22+2PA&amp;waypoints=57.3591%2C-5.5557">Route via here</a></li>
+</ol><p class="gi">At dusk: Glen Docherty viewpoint on the A832, about 5 minutes before Kinlochewe, looks straight down the glen to Loch Maree.</p></div><!--/gems-->
+<p class="sleep">Sleep: Incheril Lodge, Kinlochewe (night 1 of 2)</p>
+<p class="keys"><b>Keys:</b> the check-in details are on your booking in the Airbnb app.</p></div></article>
+
+<article class="day"><div class="dt"><b>22</b><span>Tue Dec</span></div><div>
+<div class="dr"><div class="drive"><i>A896</i> 42 miles each way · about 1½ hours each way</div><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Applecross&amp;waypoints=Shieldaig%7CFearnmore">Directions in Google Maps</a><!--gems--><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Incheril+Lodge%2C+Kinlochewe+IV22+2PA&amp;waypoints=Fearnmore%7CShieldaig">Back the coast way</a><!--/gems--></div>
+<h3>Applecross day trip, through Torridon</h3>
+<ul><li>Part of the NC500. Through Glen Torridon to Torridon and Shieldaig, some of the best mountain scenery in Britain, then the single-track coast road round the peninsula to Applecross, looking across to Skye and Raasay.</li>
+<li>Come back the same way. The Bealach na Bà, the famous pass from Applecross to Lochcarron, is steep, single-track and often icy or closed in winter, so only take it if it's dry and clear.</li>
+<li>The Applecross Inn is the place for lunch. Check it's open, as many places close in winter.</li>
+<li>For a short walk: the Beinn Eighe Woodland Trail, a 1-mile loop from the Glas Leitir car park on Loch Maree, about 3 miles from Kinlochewe.</li>
+<li>Very dark skies here, so it's a good night for stargazing.</li></ul>
+<!--gems--><div class="gems"><h4>Worth a stop<span>3 picks</span></h4><ol>
+<li class="gem"><div><b>Duncan Darroch Memorial, Torridon</b><span class="gt">+5 min along the Inveralligin road · 5 min</span><p>A 1912 stone thanking the 100 estate men who asked to carry their laird's coffin. Eighty years earlier the estate's tenants had been cleared; Darroch gave crofting land back. Queen Victoria picnicked just beyond it in 1877.</p><p class="gn">Google may not find it by name; the button goes to the spot. There's no proper parking, so pull in carefully.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Applecross&amp;waypoints=57.5506%2C-5.5285%7CShieldaig%7CFearnmore">Route via here</a></li>
+<li class="gem"><div><b>Lonbain's thatched cottage</b><span class="gt">on the coast road · from the road</span><p>There was no road along this coast until the 1970s; about 400 people lived here, supplied mostly by boat. This cottage, with clay drainpipes for chimneys, was the last lived-in thatched house in Applecross. Its last owner once walked back to the shop to pay for a tin of meat he'd been given by mistake.</p><p class="gn">Don't stop in a passing place to look.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Applecross&amp;waypoints=57.5092%2C-5.8633">Route via here</a></li>
+<li class="gem star"><div><b>Clachan Church and the Abbot's Stone</b><span class="gt">about a mile before the Applecross Inn · 20–30 min</span><p>St Maelrubha founded a monastery here in 673, and a 2.6m carved cross-slab still stands by the churchyard gate. Applecross was 'the Sanctuary': anyone being chased was safe within six miles of it. Legend says the Vikings who looted the monastery sank, treasure and all, in a calm sea.</p><p class="gn">The churchyard is open in daylight. The Heritage Centre is shut in December.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Applecross&amp;waypoints=57.4442%2C-5.8153">Route via here</a></li>
+</ol></div><!--/gems-->
+<p class="sleep">Sleep: Incheril Lodge, Kinlochewe (night 2 of 2)</p></div></article>
+
+<article class="day"><div class="dt"><b>23</b><span>Wed Dec</span></div><div>
+<div class="dr"><div class="drive"><i>A832</i><i>A835</i><i>A894</i><i>A838</i> 146 miles · about 3¾ hours</div><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Overscaig+House%2C+Lairg+IV27+4NY&amp;waypoints=Gairloch%7CUllapool%7CKylesku">Directions in Google Maps</a></div>
+<h3>Kinlochewe to Overscaig: the NC500 west coast</h3>
+<ul><li>Most of the road is single-track. Check-in at Overscaig isn't until 6pm, so leave at 10am and take your time. It gets dark around 3:30pm, so you'll drive the last hour, from Scourie, in the dark.</li>
+<li>Along Loch Maree to Gairloch, stopping at Victoria Falls on the way, then round Poolewe and Gruinard Bay to Ullapool.</li>
+<li><b>Do the Christmas food shop in Ullapool.</b> The Tesco there is the last big supermarket until Inverness on the 26th, and shops shut on Christmas Day. Fill the tank too. After Ullapool, the nearest shop and fuel to the house are at Durness, an hour away.</li>
+<li>North through Assynt, past Knockan Crag and Ardvreck Castle on Loch Assynt, over the Kylesku Bridge to Scourie. At Laxford Bridge, leave the coast and turn right onto the A838 for the last 21 miles, inland past Loch Stack and Loch More to Overscaig.</li>
+<li><b>Don't go via Lairg.</b> The A838 between Lairg and Overscaig is closed to through traffic for roadworks, so the only way in is from Laxford Bridge. There's no shortcut from Ullapool: the NC500 is also the quickest way.</li>
+<li>You'll probably get there before 6pm, so ask Jo whether you can check in a bit earlier.</li>
+<li>In winter many cafés, toilets and fuel stations along here are closed, so take food and drinks for the day. Pull into passing places to let cars by.</li></ul>
+<!--gems--><div class="gems"><h4>Worth a stop<span>6 picks</span></h4><p class="gi">You've about 2½ hours of daylight for stops, and the Tesco shop takes some of it. If time is short, keep the two starred ones.</p><ol>
+<li class="gem"><div><b>Victoria Falls and Isle Maree</b><span class="gt">on the A832 · 15 min (already in the plan)</span><p>Out in Loch Maree, about 2.5km from the hotel, is Isle Maree, St Maelrubha's island. Into the 1600s bulls were sacrificed there, people with mental illness were towed round it in the water to cure them, and a dead oak on it is hammered full of coins. You can't get onto it.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Overscaig+House%2C+Lairg+IV27+4NY&amp;waypoints=57.6811%2C-5.5353%7CUllapool%7CKylesku">Route via here</a></li>
+<li class="gem"><div><b>Arctic Convoy viewpoint, Aultbea</b><span class="gt">on the A832 · 10 min</span><p>From 1941 Loch Ewe below was where convoys gathered for the run to Russia, which Churchill called 'the worst journey in the world'. Up to 95 ships anchored behind an anti-submarine net. A lookout sculpture and a board mark the spot. Watch for the wartime barrage-balloon shed beside the road at Tournaig on the way.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Overscaig+House%2C+Lairg+IV27+4NY&amp;waypoints=57.8249%2C-5.5768%7CUllapool%7CKylesku">Route via here</a></li>
+<li class="gem star"><div><b>Chapel of Sand and Gruinard Island</b><span class="gt">+2 min, up the Mellon Udrigle road at Laide · 15–20 min</span><p>A roofless medieval chapel by the shore, with a lone gravestone for a 7-year-old boy who drowned in 1866, set as far from the sea as possible and facing away from it. Across the bay is Gruinard Island. In 1942 the army set off anthrax bombs there beside tethered sheep, and the island was quarantined for 48 years.</p><p class="gn">Small lay-by for 3 cars. The graveyard is still in use.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Overscaig+House%2C+Lairg+IV27+4NY&amp;waypoints=57.8684%2C-5.5402%7CUllapool%7CKylesku">Route via here</a></li>
+<li class="gem"><div><b>Ardessie Falls</b><span class="gt">on the A832 · 5 min</span><p>A burn crashes 10m down right beside the road bridge into Little Loch Broom. In December it should be roaring.</p><p class="gn">Look from the bridge; skip the boggy path to the upper falls.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Overscaig+House%2C+Lairg+IV27+4NY&amp;waypoints=57.8537%2C-5.286%7CUllapool%7CKylesku">Route via here</a></li>
+<li class="gem star"><div><b>Corrieshalloch Gorge, on the Destitution Road</b><span class="gt">on the A832, just before it meets the A835 · 20 min</span><p>The road from Dundonnell is the 'Destitution Road', built by starving crofters paid in oatmeal during the 1840s potato famine. It ends at a gorge 60m deep. You look into it from a swaying Victorian suspension bridge built by one of the Forth Bridge's engineers, with the 46m Falls of Measach below.</p><p class="gn">National Trust car park, £5. Paths can be icy.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Overscaig+House%2C+Lairg+IV27+4NY&amp;waypoints=57.7551%2C-5.023%7CUllapool%7CKylesku">Route via here</a></li>
+<li class="gem"><div><b>Kylesku midget-submarine memorial</b><span class="gt">car park at the north end of the bridge · 5 min</span><p>The loch under the bridge was a secret wartime base for four-man X-craft submarines, which crippled the battleship Tirpitz in 1943. A cairn names the 39 men who died, and thanks the locals who 'knew so much and talked so little'.</p><p class="gn">You'll probably get here at dusk.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Overscaig+House%2C+Lairg+IV27+4NY&amp;waypoints=58.2576%2C-5.0269">Route via here</a></li>
+</ol><p class="gi">At Ardvreck Castle, look for the shell of Calda House a few hundred yards along the shore. It was built around 1726 and burned ten years later; folklore blames a party that ran on into the Sabbath.</p></div><!--/gems-->
+<p class="sleep">Sleep: Overscaig House, Loch Shin (night 1 of 3)</p>
+<p class="keys"><b>Keys:</b> the check-in details are on your booking in the Airbnb app.</p></div></article>
+
+<article class="day"><div class="dt"><b>24</b><span>Thu Dec</span></div><div>
+<div class="dr"><div class="drive"><i>A838</i> 40 miles each way · about 1 hour each way</div><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Durness%2C+Lairg+IV27">Directions in Google Maps</a><!--gems--><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Overscaig+House%2C+Lairg+IV27+4NY">Back to the house</a><!--/gems--></div>
+<h3>Christmas Eve at Durness</h3>
+<ul><li>Back up the A838 to Laxford Bridge, then north past Rhiconich to Durness, the village in the top-left corner of mainland Scotland.</li>
+<li>Smoo Cave, a huge sea cave right by the road, then Balnakeil Beach and Ceannabeinne Beach. Head back before it gets dark at about 3:30pm.</li>
+<li>Get any last bits at the Spar in Durness (check its Christmas Eve hours), and fill up at the 24-hour pumps in the village. You'll need a good tank for Boxing Day.</li>
+<li>Very dark skies up here, so look out for the northern lights. Put the AuroraWatch UK app on your phone and check it after dark.</li></ul>
+<!--gems--><div class="gems"><h4>Worth a stop<span>4 picks</span></h4><ol>
+<li class="gem"><div><b>Achfary's black-and-white phone box</b><span class="gt">on the A838 · 5 min</span><p>The Duke of Westminster's estate village is all black and white, phone box included, and it's believed to be the only one like it. The Duchess named her racehorses after the mountains you're driving past: Arkle won three Cheltenham Gold Cups, and Foinavon won the 1967 Grand National at 100 to 1.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Durness%2C+Lairg+IV27&amp;waypoints=58.3116%2C-4.9158">Route via here</a></li>
+<li class="gem star"><div><b>Balnakeil Old Church</b><span class="gt">by Balnakeil Beach · 20–30 min</span><p>A roofless church from 1619. Donald MacMurchaidh, a hired killer for the Mackay chiefs who was said to dump his victims down Smoo Cave, paid to be buried inside the church wall so his enemies couldn't get at his grave. His tomb has a skull and crossbones on it.</p><p class="gn">Next door, Balnakeil craft village was a 1950s radar station. Cocoa Mountain's hot chocolate is there; ring 01971 511233 for Christmas Eve hours.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=58.575%2C-4.7676">Drive here</a></li>
+<li class="gem"><div><b>Ceannabeinne Township Trail</b><span class="gt">same lay-by as Ceannabeinne Beach · 30–45 min</span><p>In 1841 eviction notices here started the 'Durness riots': about 400 people drove off the sheriff's officers and burned the papers. A year later the township was empty anyway. A 1km loop with boards runs through the ruins.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=58.5492%2C-4.6783">Drive here</a></li>
+<li class="gem"><div><b>John Lennon Memorial Garden</b><span class="gt">in the village · 10 min</span><p>Lennon spent boyhood holidays on a croft here, and 'In My Life' is said to have grown out of a poem he wrote about Durness. Three stones carry its lines.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=58.5641%2C-4.7276">Drive here</a></li>
+</ol></div><!--/gems-->
+<p class="sleep">Sleep: Overscaig House, Loch Shin (night 2 of 3)</p></div></article>
+
+<article class="day"><div class="dt"><b>25</b><span>Fri Dec</span></div><div>
+<h3>Christmas Day at Overscaig House</h3>
+<ul><li>A slow day in. The house comes decorated, with several Christmas trees already up, wood-burning stoves, a cinema room and a snooker room.</li>
+<li>Walk down to Loch Shin, a short walk from the house.</li>
+<li>Amy's check-in details for Inverness will arrive today (she sends them 24 hours before).</li></ul>
+<!--gems--><div class="gems"><h4>Worth a stop<span>2 picks</span></h4><ol>
+<li class="gem"><div><b>Loch Stack and Arkle, in daylight</b><span class="gt">about 25 min from the house · as long as you like</span><p>You'll have passed it in the dark on Wednesday. Arkle, the pale quartzite mountain above the loch, gave its name to the most famous steeplechaser of all.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=58.3456%2C-4.9591">Drive here</a></li>
+<li class="gem"><div><b>Loch Shin's drowned shore</b><span class="gt">from the house</span><p>The 1950s hydro scheme raised Loch Shin by about 10m and drowned old buildings along its shore, including a place called Garvie about 2 miles up the loch. Overscaig was already an inn by 1887.</p></div></li>
+</ol></div><!--/gems-->
+<p class="sleep">Sleep: Overscaig House, Loch Shin (night 3 of 3)</p></div></article>
+
+<article class="day"><div class="dt"><b>26</b><span>Sat Dec</span></div><div>
+<div class="dr"><div class="drive"><i>A838</i><i>A836</i><i>A99</i><i>A9</i> 256 miles · about 6½ hours</div><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Clanranald+Crescent%2C+Inverness+IV2&amp;waypoints=Durness%2C+Lairg+IV27%7CTongue%2C+Lairg+IV27%7CJohn+o%27+Groats">Directions in Google Maps</a></div>
+<h3>Overscaig to Inverness: the NC500 north and east coasts (Boxing Day)</h3>
+<ul><li><b>A long day, with about 6½ hours of driving.</b> Leave at 9am, as it gets light, so you do the single-track north coast in daylight. The A9 down to Inverness is a good main road and fine after dark.</li>
+<li>Back up to Durness, then along the north coast: round Loch Eriboll, over the causeway at Tongue, and through Bettyhill and Melvich to Thurso.</li>
+<li>Dunnet Head, the most northerly point of mainland Britain, then John o' Groats for the signpost photo. If there's light left, the Duncansby Stacks are 2 miles on, a 20-minute walk from the Duncansby Head lighthouse car park.</li>
+<li>Then down the A99 and A9 through Wick, Helmsdale and Brora. Dornoch, with its cathedral, is a short detour off the A9.</li>
+<li>If the weather's bad, the quickest way to Inverness is back down the west side via Kylesku and Ullapool, about 3 hours, but it misses the north and east coasts.</li>
+<li>The house is in Culloden, about 10 minutes from the city centre, with a big Tesco nearby.</li>
+<li>House rules: quiet hours from 9pm, no extra daytime guests, and no pets. Late check-out to 12pm costs £40 if you ask 24 hours ahead.</li></ul>
+<!--gems--><div class="gems"><h4>Worth a stop<span>5 picks</span></h4><p class="gi">Badbea is the one not to miss, and you'll reach it around dusk. To get there with some light left, keep the morning stops short. If you're past John o' Groats after 1:30pm, skip the Duncansby Stacks walk.</p><ol>
+<li class="gem"><div><b>Ard Neackie lime kilns, Loch Eriboll</b><span class="gt">on the A838 · 5 min from the road, or 40 min to walk out</span><p>Four huge 1870s lime kilns built into the cliff of a near-island, joined to the shore by a sand spit. Across the loch, 1930s sailors spelled out their ships' names, like HMS Hood, in white stones on the hillside.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Clanranald+Crescent%2C+Inverness+IV2&amp;waypoints=58.4999%2C-4.658%7CThurso%7CJohn+o%27+Groats">Route via here</a></li>
+<li class="gem star"><div><b>Nybster Broch and Mervyn's Tower</b><span class="gt">+2 min, off the A99 south of John o' Groats · 25 min, flat</span><p>An Iron Age broch on a cliff top, dug up in the 1890s by a Victorian ex-MP. His helper, a local sculptor, used the stones to build strange monuments round it, including a tower and a wall carved 'Festina Lente' ('make haste slowly').</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Clanranald+Crescent%2C+Inverness+IV2&amp;waypoints=58.5552%2C-3.0838">Route via here</a></li>
+<li class="gem"><div><b>Hill o' Many Stanes</b><span class="gt">+3 min, off the A99 near Lybster · 10 min, fine in twilight</span><p>About 200 small stones in 22 fanned-out rows, put up about 4,000 years ago. No one knows what they were for.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Clanranald+Crescent%2C+Inverness+IV2&amp;waypoints=58.3285%2C-3.205">Route via here</a></li>
+<li class="gem star"><div><b>Badbea: the chicken village</b><span class="gt">car park on the A9, 2 miles south of Berriedale · 30–40 min out and back</span><p>This is almost certainly the village you found with the dog. Families cleared off their land in 1792 were moved to this cliff-top slope, and the story goes that they tied their animals, hens and even small children to rocks so the wind wouldn't blow them over the edge. The ruins, display boards and a tall monument naming the villagers are still there.</p><p class="gn">Take torches. The path is rough and muddy and the cliffs aren't fenced. Follow the brown signs, not the sat-nav, which can send you up a dirt track.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Clanranald+Crescent%2C+Inverness+IV2&amp;waypoints=58.1636%2C-3.5569">Route via here</a></li>
+<li class="gem"><div><b>Dornoch Witch's Stone</b><span class="gt">2 min from Dornoch Cathedral · 5 min, in the dark</span><p>It marks where Janet Horne, the last person executed for witchcraft in the British Isles, was burned in 1727. She was accused of riding her daughter to the Devil as a pony. The stone wrongly says 1722.</p><p class="gn">It's in a private garden in Littletown, so look from the road.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Clanranald+Crescent%2C+Inverness+IV2&amp;waypoints=57.8768%2C-4.0241">Route via here</a></li>
+</ol></div><!--/gems-->
+<p class="sleep">Sleep: Modern 4-Bed, Culloden, Inverness</p>
+<p class="keys"><b>Keys:</b> the check-in details are on your booking in the Airbnb app.</p></div></article>
+
+<article class="day"><div class="dt"><b>27</b><span>Sun Dec</span></div><div>
+<div class="dr"><div class="drive"><i>A82</i><i>M74</i> 272 miles · about 6½ hours</div><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Hethersgill%2C+Carlisle+CA6+6HX&amp;waypoints=Fort+Augustus%7CGlencoe%7CLuss">Directions in Google Maps</a></div>
+<h3>Inverness to Hethersgill, by Loch Ness, Glencoe and Loch Lomond</h3>
+<ul><li><b>Leave at 9am.</b> It's a long drive, and it gets dark around 3:45pm. Inverness charges £25 per 15 minutes if you stay past check-out without asking.</li>
+<li>Down Loch Ness, past Urquhart Castle, to Fort Augustus and Fort William.</li>
+<li>Through Glencoe and across Rannoch Moor around midday. This is the best bit, so stop at the viewpoints.</li>
+<li>Down Loch Lomond to Luss for a late lunch. After that it's motorway the rest of the way, past Glasgow and down the M74.</li>
+<li>Check Traffic Scotland for the A82 before you go.</li>
+<li>The cottage has early quiet hours, from 8pm. Pets are allowed. Tell Joanna before you arrive if you want an early check-in or a late check-out.</li></ul>
+<!--gems--><div class="gems"><h4>Worth a stop<span>6 picks</span></h4><p class="gi">A long day: pick two or three. You'll pass the Well of the Seven Heads again on Loch Oich.</p><ol>
+<li class="gem"><div><b>Clava Cairns (first light, if you're up early)</b><span class="gt">10 min from the house · 15–20 min, light from about 8:15am</span><p>A 4,000-year-old burial ground, 10 minutes from where you sleep. The passage graves are lined up with the midwinter sunset, so this week is the right time to see them.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Hethersgill%2C+Carlisle+CA6+6HX&amp;waypoints=57.47348%2C-4.07192%7CGlencoe%7CLuss">Route via here</a></li>
+<li class="gem"><div><b>John Cobb's memorial, Loch Ness</b><span class="gt">on the A82, a mile past Urquhart Castle · 5 min</span><p>In 1952 Cobb became the first person to go over 200mph on water, here on Loch Ness, and was killed when his jet boat hit a wake on the return run. Local people paid for this cairn.</p><p class="gn">The lay-by is on the hill side of the road. Look from there rather than crossing.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Hethersgill%2C+Carlisle+CA6+6HX&amp;waypoints=57.30815%2C-4.46308%7CGlencoe%7CLuss">Route via here</a></li>
+<li class="gem star"><div><b>James of the Glens, Ballachulish</b><span class="gt">+3 min, at the south end of Ballachulish Bridge · 20–25 min</span><p>In 1752 James Stewart was hanged on this knoll for the Appin Murder, convicted by a jury of 15 that included 11 Campbells. His body was left hanging by the ferry for over a year under military guard. The plaque says he died for a crime of which he was not guilty.</p><p class="gn">Park in South Ballachulish and walk about 600m. Two of the steps have slipped.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Hethersgill%2C+Carlisle+CA6+6HX&amp;waypoints=56.6857%2C-5.1921%7CGlencoe%7CLuss">Route via here</a></li>
+<li class="gem star"><div><b>Lochan of the Lost Sword, Dalrigh</b><span class="gt">+2 min, signed off the A82 a mile south of Tyndrum · 25–30 min</span><p>In 1306 Robert the Bruce was ambushed here and only just fought his way out. Legend says his men threw their heavy weapons, Bruce's own sword among them, into this little loch, and they've never been found.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Hethersgill%2C+Carlisle+CA6+6HX&amp;waypoints=56.42498%2C-4.68647%7CLuss">Route via here</a></li>
+<li class="gem"><div><b>Falls of Falloch</b><span class="gt">on the A82 north of Loch Lomond · 15 min</span><p>A 9m waterfall you look at from a steel walkway over the gorge, with Dorothy Wordsworth's words cut into it. The pool below is known as Rob Roy's Bathtub.</p><p class="gn">Only about 9 parking spaces. Don't stop on the main road if it's full.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Hethersgill%2C+Carlisle+CA6+6HX&amp;waypoints=56.35001%2C-4.69619%7CLuss">Route via here</a></li>
+<li class="gem"><div><b>Moffat's earless ram</b><span class="gt">+6 min from the M74 at junction 15 · 10–15 min, after dark</span><p>The bronze ram on Moffat's fountain has no ears. Legend says the sculptor killed himself when he noticed; he didn't. Across the street is the Star Hotel, said to be the narrowest detached hotel in the world, about 20ft wide.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Hethersgill%2C+Carlisle+CA6+6HX&amp;waypoints=55.33341%2C-3.44454">Route via here</a></li>
+</ol></div><!--/gems-->
+<p class="sleep">Sleep: The Cottage, Hethersgill</p>
+<p class="keys"><b>Keys:</b> the check-in details are on your booking in the Airbnb app.</p></div></article>
+
+<article class="day"><div class="dt"><b>28</b><span>Mon Dec</span></div><div>
+<div class="dr"><div class="drive"><i>A69</i><i>A19</i> 97 miles · about 2 hours</div><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Middlesbrough">To Middlesbrough</a></div>
+<div class="dr"><div class="drive"><i>B1257</i><i>A170</i><i>A1(M)</i> 295 miles · about 5¾ hours</div><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Croydon&amp;waypoints=Chop+Gate%7CHelmsley%7CSutton+Bank+National+Park+Centre">Home over the Moors</a></div>
+<h3>Michael's in Middlesbrough, then home over the North York Moors</h3>
+<ul><li><b>The longest day, with about 7¾ hours of driving.</b> Check-out is 10am, but leave by 9:30am if you can so you cross the Moors in daylight. It gets dark at about 3:45pm.</li>
+<li>Straight to Michael's: the A69 runs beside Hadrian's Wall to Newcastle, then the A19 takes you down to Middlesbrough. Change the end of the first Directions route to his address.</li>
+<li>From Middlesbrough, take the B1257 south through Bilsdale, across the middle of the Moors, to Helmsley. It's a market town with a castle and a good place for lunch.</li>
+<li>Then west on the A170 over Sutton Bank, where the view from the top is one of the best in England. The road down is very steep, so take it slowly if it's icy.</li>
+<li>From Thirsk it's the A1(M) home, the same way you went up. Google's route includes the toll crossing near home, so pay it online that day.</li></ul><<!--gems--><div class="gems"><h4>Worth a stop<span>6 picks</span></h4><p class="gi">The longest day, so these are all short. Thirlwall and the White Horse are the best two.</p><ol>
+<li class="gem"><div><b>Bewcastle Cross (first light, only if you leave early)</b><span class="gt">about 25 min extra driving · 20–30 min</span><p>A 1,300-year-old Anglo-Saxon cross, 4.4m tall, still standing where it was raised, with runes and the oldest surviving sundial in England. It's in a churchyard inside a Roman fort, beside a ruined border castle built from Roman stone.</p><p class="gn">Light from about 8:40am. No phone signal out there. Afterwards, carry on east to the A69 at Greenhead.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Middlesbrough&amp;waypoints=55.06357%2C-2.68271%7C54.98632%2C-2.53662">Route via here</a></li>
+<li class="gem"><div><b>Capon Tree Monument, Brampton</b><span class="gt">+3 min · 2 min</span><p>A sandstone cross marking the tree where six Jacobites were hanged in 1746. Their names are carved on it.</p><p class="gn">There's no car park, so pull in on Capon Tree Road.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Middlesbrough&amp;waypoints=54.9307%2C-2.7416">Route via here</a></li>
+<li class="gem star"><div><b>Thirlwall Castle, Greenhead</b><span class="gt">right by the A69 · 25 min</span><p>A 14th-century tower built almost entirely from stones taken off Hadrian's Wall. Legend says a black dwarf threw the family's solid-gold table down the well, jumped in after it, and guards it still. Only a widow's only son can break the spell.</p><p class="gn">Free car park. About 400m on a narrow path, with a level crossing.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Middlesbrough&amp;waypoints=54.98632%2C-2.53662">Route via here</a></li>
+<li class="gem"><div><b>Penshaw Monument</b><span class="gt">+5 min, just off the A19 · 30 min, steep steps</span><p>A half-size Greek temple on a hill. Legend says the Lambton Worm coiled round this hill. The knight who killed it failed to keep his promise afterwards, and his family was cursed for nine generations.</p><p class="gn">Free parking at Herrington Country Park.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Middlesbrough&amp;waypoints=54.87837%2C-1.48063">Route via here</a></li>
+<li class="gem"><div><b>Spout House, Bilsdale</b><span class="gt">beside the B1257 · from the road</span><p>A thatched farmhouse from about 1550. It was the Sun Inn from 1714 until 1914, and the same family have held it since 1823.</p><p class="gn">Newgate Bank viewpoint, further down the road, has a free car park.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Croydon&amp;waypoints=54.3345%2C-1.1182%7CHelmsley%7CSutton+Bank+National+Park+Centre">Route via here</a></li>
+<li class="gem star"><div><b>Kilburn White Horse</b><span class="gt">+13 min, by the top of Sutton Bank · 15–20 min</span><p>Cut into the hillside in 1857 by the village schoolmaster and 31 volunteers. It's limestone, not chalk, so it has to be kept white with chalk chippings, and in the war it was covered over so bombers couldn't use it as a landmark.</p><p class="gn">Skip it if the lane is icy, and get there before about 3:30pm.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Croydon&amp;waypoints=54.22378%2C-1.21305">Route via here</a></li>
+</ol></div><!--/gems-->
+/div></article>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="band sign"><div class="wrap">Last updated Fri 11 Dec, 18:41</div></footer>
+
+<script>
+{
+const X=l=>((l+6.2)*56.64).toFixed(1),Y=l=>((58.85-l)*100).toFixed(1);
+const pts=a=>a.map(p=>X(p[0])+','+Y(p[1])).join(' ');
+const shp=a=>'M'+a.map(p=>X(p[0])+' '+Y(p[1])).join('L')+'Z';
+const GB=[[1.38,51.15],[1.44,51.36],[1.2,51.38],[0.95,51.35],[0.75,51.45],[0.55,51.47],[0.45,51.5],[0.62,51.53],[0.85,51.55],[0.95,51.62],[0.9,51.72],[1.05,51.77],[1.17,51.8],[1.28,51.88],[1.25,51.95],[1.4,51.99],[1.58,52.08],[1.63,52.27],[1.7,52.42],[1.76,52.48],[1.73,52.62],[1.65,52.75],[1.5,52.85],[1.3,52.93],[0.95,52.96],[0.7,52.97],[0.5,52.95],[0.4,52.8],[0.2,52.82],[0.1,52.9],[0.34,53.1],[0.35,53.2],[0.26,53.36],[0.12,53.5],[-0.05,53.58],[-0.35,53.7],[-0.25,53.73],[0,53.65],[0.12,53.58],[0.02,53.75],[-0.15,53.92],[-0.19,54.08],[-0.08,54.12],[-0.28,54.21],[-0.4,54.29],[-0.53,54.42],[-0.62,54.49],[-0.88,54.57],[-1.07,54.62],[-1.17,54.63],[-1.18,54.7],[-1.32,54.82],[-1.37,54.92],[-1.42,55.01],[-1.5,55.13],[-1.55,55.25],[-1.58,55.34],[-1.6,55.48],[-1.7,55.61],[-1.82,55.68],[-2,55.77],[-2.14,55.91],[-2.4,55.98],[-2.52,56.01],[-2.72,56.06],[-2.9,55.99],[-3.17,55.98],[-3.4,55.99],[-3.72,56.06],[-3.6,56.05],[-3.4,56.03],[-3.2,56.08],[-3.1,56.15],[-2.95,56.19],[-2.82,56.19],[-2.62,56.26],[-2.58,56.28],[-2.79,56.34],[-2.85,56.43],[-3.1,56.4],[-3,56.47],[-2.8,56.48],[-2.58,56.56],[-2.47,56.7],[-2.3,56.85],[-2.2,56.96],[-2.08,57.14],[-1.98,57.3],[-1.82,57.42],[-1.77,57.5],[-1.83,57.61],[-2,57.69],[-2.3,57.68],[-2.52,57.67],[-2.83,57.7],[-3,57.69],[-3.28,57.72],[-3.5,57.71],[-3.65,57.65],[-3.87,57.59],[-4.08,57.55],[-4.2,57.49],[-4.42,57.49],[-4.22,57.53],[-4.13,57.58],[-4.03,57.68],[-4.4,57.62],[-4.15,57.7],[-3.98,57.72],[-3.85,57.8],[-3.77,57.86],[-3.95,57.83],[-4.15,57.86],[-4.03,57.88],[-3.98,57.97],[-3.85,58.02],[-3.65,58.11],[-3.45,58.22],[-3.28,58.3],[-3.09,58.44],[-3.05,58.55],[-3.03,58.64],[-3.13,58.64],[-3.37,58.67],[-3.38,58.6],[-3.52,58.6],[-3.7,58.58],[-3.8,58.57],[-4,58.58],[-4.23,58.53],[-4.42,58.53],[-4.45,58.48],[-4.6,58.57],[-4.7,58.47],[-4.75,58.57],[-5,58.62],[-5.1,58.5],[-5.08,58.46],[-5.2,58.38],[-5.15,58.3],[-5.38,58.25],[-5.25,58.15],[-5.4,58.05],[-5.2,57.95],[-5.4,57.88],[-5.65,57.88],[-5.82,57.86],[-5.7,57.73],[-5.75,57.68],[-5.84,57.65],[-5.72,57.585],[-5.52,57.553],[-5.64,57.54],[-5.79,57.6],[-5.89,57.58],[-5.89,57.5],[-5.85,57.42],[-5.65,57.35],[-5.72,57.28],[-5.55,57.22],[-5.68,57.1],[-5.85,57],[-5.85,56.9],[-5.85,56.8],[-6.22,56.72],[-5.95,56.68],[-5.75,56.66],[-5.95,56.62],[-5.8,56.55],[-5.65,56.52],[-5.4,56.5],[-5.47,56.41],[-5.55,56.3],[-5.55,56.15],[-5.6,56.05],[-5.7,55.9],[-5.75,55.7],[-5.8,55.3],[-5.6,55.4],[-5.45,55.6],[-5.4,55.85],[-5.3,55.9],[-5.2,55.82],[-5,55.85],[-4.85,55.95],[-4.7,55.95],[-4.55,55.93],[-4.75,55.93],[-4.88,55.85],[-4.87,55.75],[-4.8,55.63],[-4.65,55.52],[-4.63,55.46],[-4.78,55.35],[-4.86,55.24],[-5,55.12],[-5.03,54.98],[-5.17,55],[-5.12,54.84],[-4.97,54.68],[-4.86,54.64],[-4.8,54.85],[-4.6,54.75],[-4.4,54.68],[-4.35,54.8],[-4.2,54.78],[-4.05,54.78],[-3.85,54.85],[-3.6,54.88],[-3.5,54.97],[-3.26,54.97],[-3.05,54.98],[-3.2,54.93],[-3.38,54.88],[-3.5,54.72],[-3.58,54.64],[-3.6,54.55],[-3.64,54.51],[-3.48,54.38],[-3.4,54.25],[-3.23,54.1],[-3.05,54.18],[-2.85,54.15],[-2.9,54.03],[-3.01,53.93],[-3.06,53.82],[-2.98,53.73],[-3.02,53.65],[-3.1,53.55],[-3.02,53.45],[-2.9,53.38],[-3.05,53.42],[-3.2,53.38],[-3.1,53.27],[-3.32,53.35],[-3.5,53.32],[-3.75,53.31],[-3.85,53.33],[-4.05,53.27],[-4.2,53.2],[-4.33,53.12],[-4.4,53.05],[-4.55,52.95],[-4.75,52.8],[-4.6,52.8],[-4.4,52.88],[-4.15,52.9],[-4.1,52.78],[-4.06,52.72],[-4.1,52.6],[-4.03,52.54],[-4.08,52.41],[-4.3,52.22],[-4.65,52.12],[-4.85,52.02],[-5.07,52.03],[-5.3,51.88],[-5.15,51.75],[-5.25,51.72],[-5.05,51.7],[-4.95,51.6],[-4.7,51.66],[-4.5,51.73],[-4.3,51.67],[-4.31,51.57],[-4.05,51.56],[-3.95,51.62],[-3.8,51.6],[-3.7,51.48],[-3.5,51.4],[-3.27,51.39],[-3.17,51.46],[-2.98,51.54],[-2.7,51.6],[-2.55,51.68],[-2.45,51.72],[-2.6,51.6],[-2.72,51.49],[-2.85,51.45],[-2.97,51.35],[-3.02,51.22],[-3.48,51.21],[-3.78,51.24],[-4.12,51.21],[-4.2,51.12],[-4.25,51.05],[-4.53,51.02],[-4.55,50.83],[-4.75,50.65],[-4.94,50.55],[-5.08,50.42],[-5.48,50.21],[-5.71,50.07],[-5.2,49.96],[-5.07,50.15],[-4.8,50.22],[-4.64,50.33],[-4.14,50.36],[-3.64,50.22],[-3.52,50.45],[-3.42,50.62],[-2.94,50.72],[-2.46,50.51],[-2.06,50.58],[-1.75,50.72],[-1.3,50.8],[-0.79,50.72],[-0.14,50.82],[0.24,50.73],[0.58,50.86],[0.98,50.91],[1.18,51.08],[1.32,51.12]];
+const ISL=[
+[[-4.2,53.22],[-4.05,53.3],[-4.25,53.42],[-4.55,53.42],[-4.7,53.31],[-4.55,53.2],[-4.35,53.13]],
+[[-4.37,54.42],[-4.33,54.3],[-4.47,54.15],[-4.65,54.06],[-4.8,54.06],[-4.7,54.22],[-4.58,54.36]],
+[[-5.25,55.72],[-5.1,55.57],[-5.15,55.43],[-5.38,55.52],[-5.38,55.65]],
+[[-5.05,55.92],[-5,55.8],[-5.08,55.73],[-5.13,55.8],[-5.15,55.9]],
+[[-5.68,56.14],[-5.82,55.98],[-5.95,55.82],[-6.05,55.88],[-5.92,56.02],[-5.75,56.15]],
+[[-5.7,56.47],[-5.85,56.35],[-6.1,56.31],[-6.38,56.3],[-6.3,56.4],[-6.15,56.47],[-6.3,56.55],[-6.13,56.65],[-6.05,56.62],[-5.9,56.55]],
+[[-5.73,57.27],[-5.9,57.24],[-5.8,57.13],[-5.98,57.03],[-6.08,57.12],[-6.3,57.2],[-6.5,57.3],[-6.79,57.43],[-6.6,57.48],[-6.62,57.6],[-6.4,57.58],[-6.35,57.7],[-6.2,57.63],[-6.15,57.5],[-6.05,57.42],[-5.98,57.3]],
+[[-3.35,59.12],[-3.05,59.1],[-2.75,59],[-2.72,58.93],[-2.95,58.95],[-3.22,58.93],[-3.35,59]],
+[[-3.42,58.93],[-3.2,58.93],[-3.12,58.8],[-3.25,58.78],[-3.4,58.86]],
+[[-2.95,58.85],[-2.88,58.73],[-3,58.74],[-3,58.83]]];
+const IRL=[[-7,55.3],[-6.15,55.23],[-6.03,55.12],[-5.97,55.05],[-5.8,54.86],[-5.68,54.8],[-5.8,54.71],[-5.92,54.63],[-5.67,54.66],[-5.53,54.64],[-5.43,54.48],[-5.48,54.33],[-5.61,54.26],[-5.66,54.22],[-5.85,54.24],[-6,54.06],[-6.15,54.04],[-7,54]];
+const LEGS=[
+[[-0.0102,51.3362],[0.02,51.4],[0.03,51.5],[0.04,51.6],[0.15,51.85],[0.12,52.2],[-0.18,52.33],[-0.3,52.56],[-0.48,52.65],[-0.65,52.91],[-0.8,53.08],[-1.15,53.5],[-1.38,53.93],[-1.67,54.44],[-1.58,54.68],[-1.5374,54.7545]],
+[[-1.5374,54.7545],[-1.6,54.95],[-1.7,55.02],[-1.86,55.1],[-2.05,55.18],[-2.18,55.23],[-2.33,55.29],[-2.48,55.36],[-2.555,55.48],[-2.65,55.57],[-2.75,55.72],[-2.97,55.86],[-3.1,55.9],[-3.3,55.92],[-3.41,56],[-3.42,56.2],[-3.43,56.4],[-3.58,56.56],[-3.73,56.7],[-3.92,56.77],[-4.22,56.83],[-4.24,56.94],[-4.12,57.06],[-4.05,57.08]],
+[[-4.05,57.08],[-4.12,57.06],[-4.28,57.02],[-4.45,56.96],[-4.62,56.92],[-4.84,56.89],[-4.92,56.89],[-4.88,56.98],[-4.79,57.07],[-4.92,57.08],[-5.02,57.11],[-5.12,57.15],[-5.3,57.17],[-5.43,57.21],[-5.516,57.274],[-5.6,57.29],[-5.57,57.35],[-5.5,57.4],[-5.43,57.43],[-5.33,57.48],[-5.2,57.53],[-5.08,57.58],[-5.2,57.61],[-5.3,57.6]],
+[[-5.3,57.6],[-5.4,57.66],[-5.53,57.68],[-5.62,57.71],[-5.69,57.73],[-5.6,57.77],[-5.59,57.84],[-5.45,57.86],[-5.24,57.85],[-5.03,57.76],[-5.1,57.83],[-5.16,57.9],[-5.2,57.94],[-5.12,58],[-4.97,58.06],[-4.98,58.15],[-5,58.17],[-5.1,58.26],[-5.15,58.35],[-5.03,58.38],[-4.95,58.335],[-4.92,58.3],[-4.85,58.265],[-4.78,58.22],[-4.693,58.17]],
+[[-4.693,58.17],[-4.78,58.22],[-4.85,58.265],[-4.92,58.3],[-4.95,58.335],[-5.03,58.38],[-4.98,58.43],[-4.85,58.5],[-4.76,58.555],[-4.68,58.53],[-4.68,58.45],[-4.6,58.48],[-4.58,58.52],[-4.42,58.48],[-4.24,58.53],[-3.92,58.55],[-3.78,58.56],[-3.52,58.59],[-3.38,58.585],[-3.34,58.62],[-3.37,58.67],[-3.34,58.62],[-3.23,58.645],[-3.07,58.64],[-3.03,58.645],[-3.12,58.53],[-3.09,58.44],[-3.29,58.3],[-3.37,58.28],[-3.5,58.19],[-3.65,58.115],[-3.85,58.01],[-3.98,57.97],[-4.06,57.93],[-4.03,57.88],[-4.1,57.86],[-4.05,57.81],[-4.15,57.75],[-4.26,57.69],[-4.3,57.6],[-4.36,57.55],[-4.25,57.52],[-4.18,57.47],[-4.07,57.48]],
+[[-4.07,57.48],[-4.18,57.47],[-4.25,57.46],[-4.35,57.4],[-4.48,57.33],[-4.62,57.21],[-4.68,57.14],[-4.79,57.07],[-4.88,56.98],[-4.92,56.89],[-5.11,56.82],[-5.2,56.73],[-5.13,56.68],[-5.03,56.67],[-4.9,56.66],[-4.84,56.645],[-4.8,56.58],[-4.77,56.52],[-4.71,56.43],[-4.62,56.39],[-4.72,56.3],[-4.71,56.2],[-4.64,56.1],[-4.58,56],[-4.45,55.92],[-4.25,55.86],[-4.04,55.78],[-3.85,55.65],[-3.69,55.5],[-3.44,55.33],[-3.35,55.12],[-3.07,54.99],[-2.97,55.01],[-2.8225,55.0276]],
+[[-2.8225,55.0276],[-2.73,54.95],[-2.46,54.97],[-2.1,54.97],[-1.75,54.98],[-1.5,54.98],[-1.42,54.88],[-1.36,54.74],[-1.3,54.62],[-1.235,54.574],[-1.19,54.47],[-1.14,54.39],[-1.06,54.247],[-1.21,54.24],[-1.34,54.23],[-1.42,54.15],[-1.38,53.93],[-1.15,53.5],[-0.8,53.08],[-0.65,52.91],[-0.48,52.65],[-0.3,52.56],[-0.18,52.33],[0.12,52.2],[0.15,51.85],[0.04,51.6],[0.03,51.5],[0.02,51.4],[-0.0102,51.3362]]];
+const TRIP=[[-5.3,57.6],[-5.42,57.56],[-5.51,57.545],[-5.58,57.53],[-5.65,57.525],[-5.72,57.56],[-5.79,57.585],[-5.85,57.53],[-5.83,57.47],[-5.81,57.43]];
+const STOPS=[['s',-1.235,54.574],['1',-1.5374,54.7545],['2',-4.05,57.08],['3',-5.3,57.6],['4',-4.693,58.17],['5',-4.07,57.48],['6',-2.8225,55.0276],['H',-0.0102,51.3362]];
+/*gems*/const GEMS=[[-0.48157,52.64882],[-0.81673,53.07035],[-1.40255,54.09287],[-2.06004,55.21145],[-2.2635,55.2749],[-2.87522,55.81586],[-3.4893,56.4092],[-4.7808,56.8912],[-4.7983,56.9278],[-4.7957,57.0525],[-4.953,57.0819],[-5.4056,57.2334],[-5.5557,57.3591],[-5.5285,57.5506],[-5.8633,57.5092],[-5.8153,57.4442],[-5.5353,57.6811],[-5.5768,57.8249],[-5.5402,57.8684],[-5.286,57.8537],[-5.023,57.7551],[-5.0269,58.2576],[-4.9158,58.3116],[-4.7676,58.575],[-4.6783,58.5492],[-4.7276,58.5641],[-4.9591,58.3456],[-4.658,58.4999],[-3.0838,58.5552],[-3.205,58.3285],[-3.5569,58.1636],[-4.0241,57.8768],[-4.07192,57.47348],[-4.46308,57.30815],[-5.1921,56.6857],[-4.68647,56.42498],[-4.69619,56.35001],[-3.44454,55.33341],[-2.68271,55.06357],[-2.7416,54.9307],[-2.53662,54.98632],[-1.48063,54.87837],[-1.1182,54.3345],[-1.21305,54.22378]];/*/gems*/
+const m=document.getElementById('map');
+if(m){
+let s='<rect class="sw" width="385" height="775"/><path class="ir" d="'+shp(IRL)+'"/>';
+s+=[GB,...ISL].map(a=>'<path class="ld" d="'+shp(a)+'"/>').join('');
+s+='<text class="sea" x="'+X(-0.6)+'" y="'+Y(56.3)+'">North Sea</text>';
+s+='<polyline class="rd" points="'+pts(TRIP)+'"/>';
+s+=LEGS.map(l=>'<polyline class="rc" points="'+pts(l)+'"/>').join('')+LEGS.map(l=>'<polyline class="rl" points="'+pts(l)+'"/>').join('');
+/*gems*/s+=GEMS.map(([lo,la])=>'<circle class="gm" r="3.6" cx="'+X(lo)+'" cy="'+Y(la)+'"/>').join('');/*/gems*/
+s+=STOPS.map(([n,lo,la])=>n==='s'?'<g class="mk s" transform="translate('+X(lo)+' '+Y(la)+')"><circle r="6"/></g>':'<g class="mk'+(n==='H'?' h':'')+'" transform="translate('+X(lo)+' '+Y(la)+')"><circle r="12"/>'+(n==='H'?'<path d="M-6 1L0-5L6 1H4V6H-4V1Z"/>':'<text dy="5">'+n+'</text>')+'</g>').join('');
+m.innerHTML=s;
+}
+}
+</script>
+<script>
+{
+// Day bar: one button per day, plus the map and any section marked data-nav.
+const nav=document.getElementById('daynav');
+const chip=(href,big,small)=>'<a href="'+href+'">'+(small?'<small>'+small+'</small>':'')+big+'</a>';
+let html='';
+const map=document.getElementById('routemap');
+if(map)html+=chip('#routemap','Map');
+document.querySelectorAll('.day').forEach(a=>{
+  const n=a.querySelector('.dt b').textContent.trim();
+  const w=a.querySelector('.dt span').textContent.trim().split(' ')[0];
+  a.id='d'+n;
+  html+=chip('#d'+n,n,w);
+});
+document.querySelectorAll('section[data-nav]').forEach(s=>html+=chip('#'+s.id,s.dataset.nav));
+nav.innerHTML=html;
+// The map tucks away on phones; tapping "Map" opens it.
+if(map){
+  if(matchMedia('(max-width:1000px)').matches)map.open=false;
+  nav.querySelector('a[href="#routemap"]').addEventListener('click',()=>{map.open=true;});
+}
+// During the trip, mark today and open the page on it.
+function markDay(d){
+  const a=document.getElementById('d'+d);
+  if(!a)return;
+  document.querySelectorAll('.day.today').forEach(x=>x.classList.remove('today'));
+  nav.querySelectorAll('a.on').forEach(x=>x.classList.remove('on'));
+  a.classList.add('today');
+  const c=nav.querySelector('a[href="#d'+d+'"]');
+  c.classList.add('on');
+  nav.scrollLeft=c.offsetLeft-nav.clientWidth/2+c.offsetWidth/2;
+  if(!location.hash)a.scrollIntoView();
+}
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+if(p.year==='2026'&&p.month==='12')markDay(+p.day);
+window.markDay=markDay;
+}
+</script>
+</body>
+</html>
