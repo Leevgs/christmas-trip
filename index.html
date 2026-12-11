@@ -219,6 +219,23 @@ html{scroll-padding-top:76px}
 .gg{width:100%;min-height:50px;font-size:16px;background:var(--brown);color:#fff}
 }
 /*/gems*/
+/*stays*/
+a.blk{text-decoration:none}
+a.blk:hover{filter:brightness(1.12)}
+a.blk:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.blk b small{display:block;margin-top:3px;font:700 12px/1.2 Overpass,sans-serif;color:var(--yel)}
+.stop .ph{display:inline-flex;align-items:center;min-height:34px;margin-top:8px;padding:0 12px;border-radius:6px;border:2px solid #fff;background:rgba(255,255,255,.12);color:#fff;font:700 14px/1 Overpass,sans-serif;text-decoration:none}
+.stop .ph:hover{background:#fff;color:var(--sign)}
+.stay{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.stay a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:7px;border:2px solid var(--sign);background:var(--bg);color:var(--ink);font:700 15px/1.2 Overpass,sans-serif;text-decoration:none}
+.stay a:hover{background:var(--sign);color:#fff}
+.stay a:focus-visible,.stop .ph:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:700px){
+.blk b small{display:inline;margin:0 0 0 8px}
+.stay{display:grid;grid-template-columns:1fr 1fr}
+.stay a{min-height:50px;padding:0 8px;font-size:16px}
+}
+/*/stays*/
 </style>
 </head>
 <body>
@@ -229,12 +246,12 @@ html{scroll-padding-top:76px}
 <p class="sub"><b>Sat 19 to Mon 28 December</b> · 9 nights, 6 stays · the scenic way, including most of the NC500 · about 1,750 miles and 38½ hours of driving, from home and back</p>
 <ol class="route">
 <li class="stop"><span class="dot"></span><span class="leg">289 mi<br>5h 03m</span><h3>Home</h3><div class="h">Croydon</div><div class="d">Leave Sat 19</div></li>
-<li class="stop"><span class="dot"></span><span class="leg">246 mi<br>5h 29m</span><h3>Durham</h3><div class="h">Fairy House</div><div class="d">19–20 Dec · 1 night</div></li>
-<li class="stop"><span class="dot"></span><span class="leg">147 mi<br>3h 39m</span><h3>Kingussie</h3><div class="h">50 The High Street</div><div class="d">20–21 Dec · 1 night</div></li>
-<li class="stop"><span class="dot"></span><span class="leg">146 mi<br>3h 45m</span><h3>Kinlochewe</h3><div class="h">Incheril Lodge</div><div class="d">21–23 Dec · 2 nights</div></li>
-<li class="stop"><span class="dot"></span><span class="leg">256 mi<br>6h 26m</span><h3>Overscaig</h3><div class="h">Overscaig House, Loch Shin</div><div class="d">23–26 Dec · 3 nights</div></li>
-<li class="stop"><span class="dot"></span><span class="leg">272 mi<br>6h 32m</span><h3>Inverness</h3><div class="h">Modern 4-Bed, Culloden</div><div class="d">26–27 Dec · 1 night</div></li>
-<li class="stop"><span class="dot"></span><span class="leg">392 mi<br>7h 39m</span><h3>Hethersgill</h3><div class="h">The Cottage, near Carlisle</div><div class="d">27–28 Dec · 1 night</div></li>
+<li class="stop"><span class="dot"></span><span class="leg">246 mi<br>5h 29m</span><h3>Durham</h3><div class="h">Fairy House</div><div class="d">19–20 Dec · 1 night</div><!--stays--><a class="ph" href="https://www.airbnb.co.uk/rooms/1626823297406553885?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><!--/stays--></li>
+<li class="stop"><span class="dot"></span><span class="leg">147 mi<br>3h 39m</span><h3>Kingussie</h3><div class="h">50 The High Street</div><div class="d">20–21 Dec · 1 night</div><!--stays--><a class="ph" href="https://www.airbnb.co.uk/rooms/50989131?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><!--/stays--></li>
+<li class="stop"><span class="dot"></span><span class="leg">146 mi<br>3h 45m</span><h3>Kinlochewe</h3><div class="h">Incheril Lodge</div><div class="d">21–23 Dec · 2 nights</div><!--stays--><a class="ph" href="https://www.airbnb.co.uk/rooms/986133925871154210?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><!--/stays--></li>
+<li class="stop"><span class="dot"></span><span class="leg">256 mi<br>6h 26m</span><h3>Overscaig</h3><div class="h">Overscaig House, Loch Shin</div><div class="d">23–26 Dec · 3 nights</div><!--stays--><a class="ph" href="https://www.airbnb.co.uk/rooms/1576054782485925572?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><!--/stays--></li>
+<li class="stop"><span class="dot"></span><span class="leg">272 mi<br>6h 32m</span><h3>Inverness</h3><div class="h">Modern 4-Bed, Culloden</div><div class="d">26–27 Dec · 1 night</div><!--stays--><a class="ph" href="https://www.airbnb.co.uk/rooms/618090915194153405?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><!--/stays--></li>
+<li class="stop"><span class="dot"></span><span class="leg">392 mi<br>7h 39m</span><h3>Hethersgill</h3><div class="h">The Cottage, near Carlisle</div><div class="d">27–28 Dec · 1 night</div><!--stays--><a class="ph" href="https://www.airbnb.co.uk/rooms/924382383433270298?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><!--/stays--></li>
 <li class="stop"><span class="dot"></span><h3>Home</h3><div class="h">Croydon, via Middlesbrough</div><div class="d">Back Mon 28</div></li>
 </ol>
 </div>
@@ -245,12 +262,12 @@ html{scroll-padding-top:76px}
 <div class="wrap verdict">
 <h2>Where you're sleeping each night</h2>
 <div class="nights" aria-label="Nights booked">
-<div class="blk" style="grid-column:span 1"><b>Durham</b><span><i>Sat 19</i></span></div>
-<div class="blk" style="grid-column:span 1"><b>Kingussie</b><span><i>Sun 20</i></span></div>
-<div class="blk" style="grid-column:span 2"><b>Kinlochewe</b><span><i>Mon 21</i><i>Tue 22</i></span></div>
-<div class="blk" style="grid-column:span 3"><b>Overscaig</b><span><i>Wed 23</i><i>Thu 24</i><i>Fri 25</i></span></div>
-<div class="blk" style="grid-column:span 1"><b>Inverness</b><span><i>Sat 26</i></span></div>
-<div class="blk" style="grid-column:span 1"><b>Hethersgill</b><span><i>Sun 27</i></span></div>
+<a class="blk" style="grid-column:span 1" href="https://www.airbnb.co.uk/rooms/1626823297406553885?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener" aria-label="Durham photos"><b>Durham<!--stays--><small>Photos ›</small><!--/stays--></b><span><i>Sat 19</i></span></a>
+<a class="blk" style="grid-column:span 1" href="https://www.airbnb.co.uk/rooms/50989131?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener" aria-label="Kingussie photos"><b>Kingussie<!--stays--><small>Photos ›</small><!--/stays--></b><span><i>Sun 20</i></span></a>
+<a class="blk" style="grid-column:span 2" href="https://www.airbnb.co.uk/rooms/986133925871154210?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener" aria-label="Kinlochewe photos"><b>Kinlochewe<!--stays--><small>Photos ›</small><!--/stays--></b><span><i>Mon 21</i><i>Tue 22</i></span></a>
+<a class="blk" style="grid-column:span 3" href="https://www.airbnb.co.uk/rooms/1576054782485925572?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener" aria-label="Overscaig photos"><b>Overscaig<!--stays--><small>Photos ›</small><!--/stays--></b><span><i>Wed 23</i><i>Thu 24</i><i>Fri 25</i></span></a>
+<a class="blk" style="grid-column:span 1" href="https://www.airbnb.co.uk/rooms/618090915194153405?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener" aria-label="Inverness photos"><b>Inverness<!--stays--><small>Photos ›</small><!--/stays--></b><span><i>Sat 26</i></span></a>
+<a class="blk" style="grid-column:span 1" href="https://www.airbnb.co.uk/rooms/924382383433270298?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener" aria-label="Hethersgill photos"><b>Hethersgill<!--stays--><small>Photos ›</small><!--/stays--></b><span><i>Sun 27</i></span></a>
 </div>
 </div>
 </section>
@@ -290,7 +307,7 @@ html{scroll-padding-top:76px}
 <li class="gem"><div><b>Queen's Sconce, Newark</b><span class="gt">+11 min · 20 min on foot · lunch option</span><p>A star-shaped earth fort with bastions and a moat-like ditch, built about 1646 to guard the King's garrison during Newark's three Civil War sieges. It's still there, with a cannon sculpture, in an ordinary town park.</p><p class="gn">Free car park at Sconce and Devon Park. Grassy, so expect mud.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=16+Mitford+Close%2C+High+Shincliffe%2C+Durham+DH1+2QE&amp;waypoints=53.07035%2C-0.81673">Route via here</a></li>
 <li class="gem star"><div><b>The Devil's Arrows, Boroughbridge</b><span class="gt">+6 min · 10–15 min</span><p>Three standing stones nearly 7m tall, taller than any at Stonehenge, in a field by the A1. Legend says the Devil threw them at the next village and missed, and that walking round them 12 times anticlockwise will summon him.</p><p class="gn">Small parking bay on Roecliffe Lane. Two stones are at the edge of a farm field, so keep to the edge; it will be muddy.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=16+Mitford+Close%2C+High+Shincliffe%2C+Durham+DH1+2QE&amp;waypoints=54.09287%2C-1.40255">Route via here</a></li>
 </ol><p class="gi">From the car: south of Grantham at Great Ponton, the church's weathervane is a violin. The legend is that a village fiddler made his fortune in America and paid for it.</p></div><!--/gems-->
-<p class="sleep">Sleep: Fairy House, Durham</p>
+<p class="sleep">Sleep: Fairy House, Durham</p><!--stays--><div class="stay"><a href="https://www.airbnb.co.uk/rooms/1626823297406553885?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><a href="https://www.airbnb.co.uk/rooms/1626823297406553885" target="_blank" rel="noopener">Airbnb listing</a></div><!--/stays-->
 <p class="keys"><b>Keys:</b> the check-in details are on your booking in the Airbnb app.</p></div></article>
 
 <article class="day"><div class="dt"><b>20</b><span>Sun Dec</span></div><div>
@@ -310,7 +327,7 @@ html{scroll-padding-top:76px}
 <li class="gem"><div><b>Huntingtower Castle, Perth</b><span class="gt">+4 min, just off the A9 · 30–40 min inside, or 5 min outside</span><p>Two towers a few feet apart. The earl's daughter, about to be caught in her lover's room, leapt the 9ft gap between the roofs and was found innocently in her own bed. The couple eloped the next day. You can still see the 'Maiden's Leap'.</p><p class="gn">Open on Sundays 10am–3pm (closed 12:30–1, last entry 2:30). £7.50 online, £8.50 on the door.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=50+High+St%2C+Kingussie+PH21+1HZ&amp;waypoints=56.4092%2C-3.4893">Route via here</a></li>
 <li class="gem"><div><b>Falls of Bruar</b><span class="gt">no detour, from your lunch stop · 15 min uphill to the first bridge</span><p>When Robert Burns came here in 1787 he complained there were no trees, and wrote a poem in the river's voice begging the Duke of Atholl to plant some. The Duke did, after Burns died.</p><p class="gn">The path starts from the House of Bruar car park.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=50+High+St%2C+Kingussie+PH21+1HZ&amp;waypoints=House+of+Bruar%2C+Pitlochry+PH18+5TW">Route via here</a></li>
 </ol><p class="gi">From the car: about 2 miles before Jedburgh, on your left between the road and the river, is the Capon Tree, a 1,000-year-old oak held up with props.</p></div><!--/gems-->
-<p class="sleep">Sleep: 50 The High Street, Kingussie</p>
+<p class="sleep">Sleep: 50 The High Street, Kingussie</p><!--stays--><div class="stay"><a href="https://www.airbnb.co.uk/rooms/50989131?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><a href="https://www.airbnb.co.uk/rooms/50989131" target="_blank" rel="noopener">Airbnb listing</a></div><!--/stays-->
 <p class="keys"><b>Keys:</b> the check-in details are on your booking in the Airbnb app.</p></div></article>
 
 <article class="day"><div class="dt"><b>21</b><span>Mon Dec</span></div><div>
@@ -330,7 +347,7 @@ html{scroll-padding-top:76px}
 <li class="gem"><div><b>Clachan Duich</b><span class="gt">beside the A87, before Eilean Donan · 15 min</span><p>The ruined church at the head of Loch Duich, where the MacRae chiefs were buried. On the knoll above, the clan's 1922 war memorial is a granite soldier with his head bowed.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Incheril+Lodge%2C+Kinlochewe+IV22+2PA&amp;waypoints=57.2334%2C-5.4056%7CEilean+Donan+Castle%7CLochcarron">Route via here</a></li>
 <li class="gem"><div><b>Strome Castle (only if early)</b><span class="gt">+20 min there and back from Lochcarron · 20 min, rough path</span><p>In 1602 the castle was holding out against a siege when the women of the garrison, fetching water in poor light, poured it into the gunpowder barrel. A prisoner heard the row, escaped and told the attackers, and the castle was blown up.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Incheril+Lodge%2C+Kinlochewe+IV22+2PA&amp;waypoints=57.3591%2C-5.5557">Route via here</a></li>
 </ol><p class="gi">At dusk: Glen Docherty viewpoint on the A832, about 5 minutes before Kinlochewe, looks straight down the glen to Loch Maree.</p></div><!--/gems-->
-<p class="sleep">Sleep: Incheril Lodge, Kinlochewe (night 1 of 2)</p>
+<p class="sleep">Sleep: Incheril Lodge, Kinlochewe (night 1 of 2)</p><!--stays--><div class="stay"><a href="https://www.airbnb.co.uk/rooms/986133925871154210?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><a href="https://www.airbnb.co.uk/rooms/986133925871154210" target="_blank" rel="noopener">Airbnb listing</a></div><!--/stays-->
 <p class="keys"><b>Keys:</b> the check-in details are on your booking in the Airbnb app.</p></div></article>
 
 <article class="day"><div class="dt"><b>22</b><span>Tue Dec</span></div><div>
@@ -346,7 +363,7 @@ html{scroll-padding-top:76px}
 <li class="gem"><div><b>Lonbain's thatched cottage</b><span class="gt">on the coast road · from the road</span><p>There was no road along this coast until the 1970s; about 400 people lived here, supplied mostly by boat. This cottage, with clay drainpipes for chimneys, was the last lived-in thatched house in Applecross. Its last owner once walked back to the shop to pay for a tin of meat he'd been given by mistake.</p><p class="gn">Don't stop in a passing place to look.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Applecross&amp;waypoints=57.5092%2C-5.8633">Route via here</a></li>
 <li class="gem star"><div><b>Clachan Church and the Abbot's Stone</b><span class="gt">about a mile before the Applecross Inn · 20–30 min</span><p>St Maelrubha founded a monastery here in 673, and a 2.6m carved cross-slab still stands by the churchyard gate. Applecross was 'the Sanctuary': anyone being chased was safe within six miles of it. Legend says the Vikings who looted the monastery sank, treasure and all, in a calm sea.</p><p class="gn">The churchyard is open in daylight. The Heritage Centre is shut in December.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Applecross&amp;waypoints=57.4442%2C-5.8153">Route via here</a></li>
 </ol></div><!--/gems-->
-<p class="sleep">Sleep: Incheril Lodge, Kinlochewe (night 2 of 2)</p></div></article>
+<p class="sleep">Sleep: Incheril Lodge, Kinlochewe (night 2 of 2)</p><!--stays--><div class="stay"><a href="https://www.airbnb.co.uk/rooms/986133925871154210?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><a href="https://www.airbnb.co.uk/rooms/986133925871154210" target="_blank" rel="noopener">Airbnb listing</a></div><!--/stays--></div></article>
 
 <article class="day"><div class="dt"><b>23</b><span>Wed Dec</span></div><div>
 <div class="dr"><div class="drive"><i>A832</i><i>A835</i><i>A894</i><i>A838</i> 146 miles · about 3¾ hours</div><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Overscaig+House%2C+Lairg+IV27+4NY&amp;waypoints=Gairloch%7CUllapool%7CKylesku">Directions in Google Maps</a></div>
@@ -366,7 +383,7 @@ html{scroll-padding-top:76px}
 <li class="gem star"><div><b>Corrieshalloch Gorge, on the Destitution Road</b><span class="gt">on the A832, just before it meets the A835 · 20 min</span><p>The road from Dundonnell is the 'Destitution Road', built by starving crofters paid in oatmeal during the 1840s potato famine. It ends at a gorge 60m deep. You look into it from a swaying Victorian suspension bridge built by one of the Forth Bridge's engineers, with the 46m Falls of Measach below.</p><p class="gn">National Trust car park, £5. Paths can be icy.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Overscaig+House%2C+Lairg+IV27+4NY&amp;waypoints=57.7551%2C-5.023%7CUllapool%7CKylesku">Route via here</a></li>
 <li class="gem"><div><b>Kylesku midget-submarine memorial</b><span class="gt">car park at the north end of the bridge · 5 min</span><p>The loch under the bridge was a secret wartime base for four-man X-craft submarines, which crippled the battleship Tirpitz in 1943. A cairn names the 39 men who died, and thanks the locals who 'knew so much and talked so little'.</p><p class="gn">You'll probably get here at dusk.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Overscaig+House%2C+Lairg+IV27+4NY&amp;waypoints=58.2576%2C-5.0269">Route via here</a></li>
 </ol><p class="gi">At Ardvreck Castle, look for the shell of Calda House a few hundred yards along the shore. It was built around 1726 and burned ten years later; folklore blames a party that ran on into the Sabbath.</p></div><!--/gems-->
-<p class="sleep">Sleep: Overscaig House, Loch Shin (night 1 of 3)</p>
+<p class="sleep">Sleep: Overscaig House, Loch Shin (night 1 of 3)</p><!--stays--><div class="stay"><a href="https://www.airbnb.co.uk/rooms/1576054782485925572?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><a href="https://www.airbnb.co.uk/rooms/1576054782485925572" target="_blank" rel="noopener">Airbnb listing</a></div><!--/stays-->
 <p class="keys"><b>Keys:</b> the check-in details are on your booking in the Airbnb app.</p></div></article>
 
 <article class="day"><div class="dt"><b>24</b><span>Thu Dec</span></div><div>
@@ -382,7 +399,7 @@ html{scroll-padding-top:76px}
 <li class="gem"><div><b>Ceannabeinne Township Trail</b><span class="gt">same lay-by as Ceannabeinne Beach · 30–45 min</span><p>In 1841 eviction notices here started the 'Durness riots': about 400 people drove off the sheriff's officers and burned the papers. A year later the township was empty anyway. A 1km loop with boards runs through the ruins.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=58.5492%2C-4.6783">Drive here</a></li>
 <li class="gem"><div><b>John Lennon Memorial Garden</b><span class="gt">in the village · 10 min</span><p>Lennon spent boyhood holidays on a croft here, and 'In My Life' is said to have grown out of a poem he wrote about Durness. Three stones carry its lines.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=58.5641%2C-4.7276">Drive here</a></li>
 </ol></div><!--/gems-->
-<p class="sleep">Sleep: Overscaig House, Loch Shin (night 2 of 3)</p></div></article>
+<p class="sleep">Sleep: Overscaig House, Loch Shin (night 2 of 3)</p><!--stays--><div class="stay"><a href="https://www.airbnb.co.uk/rooms/1576054782485925572?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><a href="https://www.airbnb.co.uk/rooms/1576054782485925572" target="_blank" rel="noopener">Airbnb listing</a></div><!--/stays--></div></article>
 
 <article class="day"><div class="dt"><b>25</b><span>Fri Dec</span></div><div>
 <h3>Christmas Day at Overscaig House</h3>
@@ -393,7 +410,7 @@ html{scroll-padding-top:76px}
 <li class="gem"><div><b>Loch Stack and Arkle, in daylight</b><span class="gt">about 25 min from the house · as long as you like</span><p>You'll have passed it in the dark on Wednesday. Arkle, the pale quartzite mountain above the loch, gave its name to the most famous steeplechaser of all.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=58.3456%2C-4.9591">Drive here</a></li>
 <li class="gem"><div><b>Loch Shin's drowned shore</b><span class="gt">from the house</span><p>The 1950s hydro scheme raised Loch Shin by about 10m and drowned old buildings along its shore, including a place called Garvie about 2 miles up the loch. Overscaig was already an inn by 1887.</p></div></li>
 </ol></div><!--/gems-->
-<p class="sleep">Sleep: Overscaig House, Loch Shin (night 3 of 3)</p></div></article>
+<p class="sleep">Sleep: Overscaig House, Loch Shin (night 3 of 3)</p><!--stays--><div class="stay"><a href="https://www.airbnb.co.uk/rooms/1576054782485925572?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><a href="https://www.airbnb.co.uk/rooms/1576054782485925572" target="_blank" rel="noopener">Airbnb listing</a></div><!--/stays--></div></article>
 
 <article class="day"><div class="dt"><b>26</b><span>Sat Dec</span></div><div>
 <div class="dr"><div class="drive"><i>A838</i><i>A836</i><i>A99</i><i>A9</i> 256 miles · about 6½ hours</div><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Clanranald+Crescent%2C+Inverness+IV2&amp;waypoints=Durness%2C+Lairg+IV27%7CTongue%2C+Lairg+IV27%7CJohn+o%27+Groats">Directions in Google Maps</a></div>
@@ -412,7 +429,7 @@ html{scroll-padding-top:76px}
 <li class="gem star"><div><b>Badbea: the chicken village</b><span class="gt">car park on the A9, 2 miles south of Berriedale · 30–40 min out and back</span><p>This is almost certainly the village you found with the dog. Families cleared off their land in 1792 were moved to this cliff-top slope, and the story goes that they tied their animals, hens and even small children to rocks so the wind wouldn't blow them over the edge. The ruins, display boards and a tall monument naming the villagers are still there.</p><p class="gn">Take torches. The path is rough and muddy and the cliffs aren't fenced. Follow the brown signs, not the sat-nav, which can send you up a dirt track.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Clanranald+Crescent%2C+Inverness+IV2&amp;waypoints=58.1636%2C-3.5569">Route via here</a></li>
 <li class="gem"><div><b>Dornoch Witch's Stone</b><span class="gt">2 min from Dornoch Cathedral · 5 min, in the dark</span><p>It marks where Janet Horne, the last person executed for witchcraft in the British Isles, was burned in 1727. She was accused of riding her daughter to the Devil as a pony. The stone wrongly says 1722.</p><p class="gn">It's in a private garden in Littletown, so look from the road.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Clanranald+Crescent%2C+Inverness+IV2&amp;waypoints=57.8768%2C-4.0241">Route via here</a></li>
 </ol></div><!--/gems-->
-<p class="sleep">Sleep: Modern 4-Bed, Culloden, Inverness</p>
+<p class="sleep">Sleep: Modern 4-Bed, Culloden, Inverness</p><!--stays--><div class="stay"><a href="https://www.airbnb.co.uk/rooms/618090915194153405?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><a href="https://www.airbnb.co.uk/rooms/618090915194153405" target="_blank" rel="noopener">Airbnb listing</a></div><!--/stays-->
 <p class="keys"><b>Keys:</b> the check-in details are on your booking in the Airbnb app.</p></div></article>
 
 <article class="day"><div class="dt"><b>27</b><span>Sun Dec</span></div><div>
@@ -432,7 +449,7 @@ html{scroll-padding-top:76px}
 <li class="gem"><div><b>Falls of Falloch</b><span class="gt">on the A82 north of Loch Lomond · 15 min</span><p>A 9m waterfall you look at from a steel walkway over the gorge, with Dorothy Wordsworth's words cut into it. The pool below is known as Rob Roy's Bathtub.</p><p class="gn">Only about 9 parking spaces. Don't stop on the main road if it's full.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Hethersgill%2C+Carlisle+CA6+6HX&amp;waypoints=56.35001%2C-4.69619%7CLuss">Route via here</a></li>
 <li class="gem"><div><b>Moffat's earless ram</b><span class="gt">+6 min from the M74 at junction 15 · 10–15 min, after dark</span><p>The bronze ram on Moffat's fountain has no ears. Legend says the sculptor killed himself when he noticed; he didn't. Across the street is the Star Hotel, said to be the narrowest detached hotel in the world, about 20ft wide.</p></div><a class="gg" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=Hethersgill%2C+Carlisle+CA6+6HX&amp;waypoints=55.33341%2C-3.44454">Route via here</a></li>
 </ol></div><!--/gems-->
-<p class="sleep">Sleep: The Cottage, Hethersgill</p>
+<p class="sleep">Sleep: The Cottage, Hethersgill</p><!--stays--><div class="stay"><a href="https://www.airbnb.co.uk/rooms/924382383433270298?modal=PHOTO_TOUR_SCROLLABLE" target="_blank" rel="noopener">Photos</a><a href="https://www.airbnb.co.uk/rooms/924382383433270298" target="_blank" rel="noopener">Airbnb listing</a></div><!--/stays-->
 <p class="keys"><b>Keys:</b> the check-in details are on your booking in the Airbnb app.</p></div></article>
 
 <article class="day"><div class="dt"><b>28</b><span>Mon Dec</span></div><div>
@@ -457,7 +474,7 @@ html{scroll-padding-top:76px}
 </div>
 </section>
 
-<footer class="band sign"><div class="wrap">Last updated Fri 11 Dec, 18:45</div></footer>
+<footer class="band sign"><div class="wrap">Last updated Fri 11 Dec, 19:02</div></footer>
 
 <script>
 {
